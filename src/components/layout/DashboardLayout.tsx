@@ -8,14 +8,12 @@ interface DashboardLayoutProps {
   children: React.ReactNode;
   globalSearch?: string;
   onGlobalSearchChange?: (val: string) => void;
-  onActionFeedback?: (message: string) => void;
 }
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   children,
   globalSearch = '',
   onGlobalSearchChange = () => {},
-  onActionFeedback = () => {},
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -42,9 +40,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         onToggleCollapse={() => setCollapsed((prev) => !prev)}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
-        onLogoutClick={() =>
-          onActionFeedback('Tombol Logout hanya elemen UI pada tahap pengembangan ini.')
-        }
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -53,7 +48,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           globalSearch={globalSearch}
           onGlobalSearchChange={onGlobalSearchChange}
           activeNavLabel={currentItem.label}
-          onActionFeedback={onActionFeedback}
         />
 
         <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
