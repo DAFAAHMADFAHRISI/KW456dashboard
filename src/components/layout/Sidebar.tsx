@@ -54,9 +54,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
           }`}
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white shadow-md shadow-indigo-500/25">
-              <span className="font-display text-sm font-bold tracking-tight">KW</span>
-            </div>
+            <img
+              src="/logo-atr-bpn.jpg"
+              alt="Logo KW 456"
+              className="h-9 w-9 shrink-0 rounded-full object-cover shadow-md ring-1 ring-white/20"
+            />
             {!isCollapsed && (
               <motion.div
                 initial={{ opacity: 0, x: -6 }}
