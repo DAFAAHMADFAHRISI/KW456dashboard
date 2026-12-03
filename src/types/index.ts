@@ -9,6 +9,7 @@ export interface NavItem {
   badge?: string;
   platform?: 'Web' | 'Mobile';
   description?: string;
+  external?: boolean;
 }
 
 export interface UserProfile {
@@ -99,4 +100,19 @@ export interface SummaryMetric {
   value: string;
   sublabel: string;
   progress: number;
+}
+
+export interface TeamProgressItem {
+  id: string;
+  teamNumber: string;
+  name: string;
+  lead: string;
+  membersCount: number;
+  members: string[];
+  uploadedCount: number;
+  completedTasks: number;
+  totalTasks: number;
+  progress: number;
+  status: 'On Track' | 'At Risk' | 'Completed';
+  accentColor: 'indigo' | 'sky' | 'emerald' | 'amber' | 'violet';
 }

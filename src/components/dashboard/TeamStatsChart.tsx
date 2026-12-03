@@ -1,0 +1,189 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { TEAM_PROGRESS } from '../../data/mockData';
+
+const TEAM_COLORS = ['#4f46e5', '#10b981', '#0ea5e9', '#f59e0b', '#7c3aed'];
+
+export const TeamStatsChart: React.FC = () => {
+  const barData = TEAM_PROGRESS.map((team) => ({
+    name: team.teamNumber,
+    fullName: team.name,
+    selesai: team.uploadedCount,
+    target: team.totalTasks,
+  }));
+
+  const pieData = TEAM_PROGRESS.map((team, idx) => ({
+    name: `${team.teamNumber} (${team.name})`,
+    shortName: team.teamNumber,
+    value: team.uploadedCount,
+    color: TEAM_COLORS[idx % TEAM_COLORS.length],
+  }));
+
+  const totalUploaded = TEAM_PROGRESS.reduce((sum, t) => sum + t.uploadedCount, 0);
+
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="grid grid-cols-1 gap-6 lg:grid-cols-3"
+    >
+      {/* Bar Chart: Capaian Upload vs Target per Tim */}
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6 lg:col-span-2">
+        <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="font-display text-base font-bold text-slate-900">
+              Statistik Pengumpulan & Target Tim
+            </h3>
+            <p className="text-xs text-slate-500">
+              Perbandingan jumlah pengumpulan yang sudah di-upload terhadap target masing-masing tim
+            </p>
+          </div>
+          <span className="self-start rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 sm:self-auto">
+            5 Tim Utama
+          </span>
+        </div>
+
+        <div className="h-72 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={barData}
+              margin={{ top: 8, right: 12, left: -12, bottom: 0 }}
+              barGap={6}
+            >
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
+              <XAxis
+                dataKey="name"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: '#64748b', fontSize: 12 }}
+                dy={8}
+              />
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: '#64748b', fontSize: 12 }}
+              />
+              <Tooltip
+                cursor={{ fill: '#f8fafc' }}
+                contentStyle={{
+                  backgroundColor: '#ffffff',
+                  borderRadius: '12px',
+                  border: '1px solid #e2e8f0',
+                  boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.08)',
+                  fontSize: '12px',
+                }}
+              />
+              <Legend
+                verticalAlign="top"
+                align="right"
+                iconType="circle"
+                wrapperStyle={{ fontSize: '12px', paddingBottom: '12px' }}
+              />
+              <Bar
+                dataKey="selesai"
+                name="Sudah Upload"
+                fill="#4f46e5"
+                radius={[6, 6, 0, 0]}
+                maxBarSize={36}
+                animationDuration={650}
+              />
+              <Bar
+                dataKey="target"
+                name="Target Tugas"
+                fill="#cbd5e1"
+                radius={[6, 6, 0, 0]}
+                maxBarSize={36}
+                animationDuration={650}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* Donut Chart: Kontribusi Pengumpulan per Tim */}
+      <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
+        <div>
+          <h3 className="font-display text-base font-bold text-slate-900">
+            Distribusi Pengumpulan
+          </h3>
+          <p className="text-xs text-slate-500">
+            Proporsi pengumpulan dari total 5 tim
+          </p>
+        </div>
+
+        <div className="relative my-2 h-52 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={pieData}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                innerRadius={54}
+                outerRadius={78}
+                paddingAngle={4}
+                cornerRadius={6}
+                animationDuration={700}
+              >
+                {pieData.map((entry) => (
+                  <Cell key={entry.shortName} fill={entry.color} stroke="none" />
+                ))}
+              </Pie>
+              <Tooltip
+                formatter={(value) => [`${value} pengumpulan`, 'Total Upload']}
+                contentStyle={{
+                  backgroundColor: '#ffffff',
+                  borderRadius: '12px',
+                  border: '1px solid #e2e8f0',
+                  boxShadow: '0 10px 25px -5px rgba(15, 23, 42, 0.08)',
+                  fontSize: '12px',
+                }}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-[11px] font-medium text-slate-400">Total Upload</span>
+            <span className="font-display text-xl font-bold text-slate-900">
+              {totalUploaded}
+            </span>
+          </div>
+        </div>
+
+        <div className="space-y-1.5 pt-2">
+          {pieData.map((item) => (
+            <div
+              key={item.shortName}
+              className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-1.5"
+            >
+              <div className="flex items-center gap-2">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: item.color }}
+                />
+                <span className="truncate text-xs font-medium text-slate-700">
+                  {item.name}
+                </span>
+              </div>
+              <span className="text-xs font-bold text-slate-900">{item.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </motion.section>
+  );
+};

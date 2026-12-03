@@ -1,8 +1,9 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  BookOpen,
+  ExternalLink,
   LayoutDashboard,
-  LogOut,
   MapPin,
   MonitorCheck,
   Network,
@@ -12,7 +13,7 @@ import {
   ScanLine,
   X,
 } from 'lucide-react';
-import { CURRENT_USER, SIDEBAR_NAV_ITEMS } from '../../data/mockData';
+import { SIDEBAR_NAV_ITEMS } from '../../data/mockData';
 
 interface SidebarProps {
   activeNav: string;
@@ -21,7 +22,6 @@ interface SidebarProps {
   onToggleCollapse: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
-  onLogoutClick: () => void;
 }
 
 const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -31,6 +31,7 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   'geotag-tm3': MapPin,
   klasteria: Network,
   'swaploatting-otomatis': RefreshCw,
+  'dokumentasi-magang': BookOpen,
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -40,7 +41,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onToggleCollapse,
   mobileOpen,
   onCloseMobile,
-  onLogoutClick,
 }) => {
   const renderSidebarContent = (isMobile: boolean) => {
     const isCollapsed = !isMobile && collapsed;
@@ -129,6 +129,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
               const Icon = NAV_ICONS[item.id] ?? LayoutDashboard;
               const isActive = activeNav === item.id;
 
+              if (item.external) {
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      if (isMobile) onCloseMobile();
+                    }}
+                    title={isCollapsed ? item.label : undefined}
+                    className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/70 hover:text-slate-100 ${
+                      isCollapsed ? 'justify-center' : 'justify-between'
+                    }`}
+                  >
+                    <span className="relative z-10 flex items-center gap-3 text-left">
+                      <Icon className="h-[18px] w-[18px] shrink-0 text-slate-400 transition-transform duration-150 group-hover:scale-105 group-hover:text-slate-200" />
+                      {!isCollapsed && (
+                        <span className="leading-snug">{item.label}</span>
+                      )}
+                    </span>
+                    {!isCollapsed && (
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-slate-300" />
+                    )}
+                  </a>
+                );
+              }
+
               return (
                 <button
                   key={item.id}
@@ -180,41 +208,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               );
             })}
           </nav>
-        </div>
-
-        {/* Bottom User Profile & Logout */}
-        <div className="shrink-0 border-t border-slate-800/80 p-3">
-          <div
-            className={`flex items-center gap-3 rounded-xl bg-slate-800/50 p-2.5 ${
-              isCollapsed ? 'justify-center' : ''
-            }`}
-          >
-            <div
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${CURRENT_USER.avatarColor} text-xs font-bold text-white shadow-xs`}
-            >
-              {CURRENT_USER.initials}
-            </div>
-            {!isCollapsed && (
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-white">
-                  {CURRENT_USER.name}
-                </p>
-                <p className="truncate text-xs text-slate-400">{CURRENT_USER.role}</p>
-              </div>
-            )}
-          </div>
-
-          <button
-            type="button"
-            onClick={onLogoutClick}
-            title={isCollapsed ? 'Keluar' : undefined}
-            className={`mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-400 ${
-              isCollapsed ? 'justify-center' : ''
-            }`}
-          >
-            <LogOut className="h-[18px] w-[18px] shrink-0" />
-            {!isCollapsed && <span>Logout</span>}
-          </button>
         </div>
       </div>
     );
