@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
   ExternalLink,
+  Hand,
   LayoutDashboard,
   MapPin,
   MonitorCheck,
@@ -32,6 +33,7 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   klasteria: Network,
   'swaploatting-otomatis': RefreshCw,
   'dokumentasi-magang': BookOpen,
+  'animasi-tangan': Hand,
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({

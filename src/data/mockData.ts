@@ -35,6 +35,12 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     href: 'https://maganghubbpnsampangbatch3.netlify.app/',
     external: true,
   },
+  {
+    id: 'animasi-tangan',
+    label: 'Animasi Tangan',
+    href: 'https://masibacth3.netlify.app/',
+    external: true,
+  },
 ];
 
 export const NOTIFICATIONS: NotificationItem[] = [
