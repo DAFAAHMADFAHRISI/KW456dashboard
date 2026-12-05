@@ -47,13 +47,14 @@ export const TeamProgress: React.FC = () => {
               Progres Per Tim
             </h3>
             <p className="text-xs text-slate-500">
-              Pantauan capaian tugas dan target dari 5 tim utama operasional
+              Pantauan capaian tugas dan target dari {TEAM_PROGRESS.length} tim utama operasional
             </p>
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
-              <Users className="h-3.5 w-3.5 text-slate-500" />5 Tim Aktif
+              <Users className="h-3.5 w-3.5 text-slate-500" />
+              {TEAM_PROGRESS.length} Tim Aktif
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700">
               <CheckCircle2 className="h-3.5 w-3.5 text-indigo-600" />
@@ -62,8 +63,8 @@ export const TeamProgress: React.FC = () => {
           </div>
         </div>
 
-        {/* 5 Teams List */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-5">
+        {/* Teams List */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
           {TEAM_PROGRESS.map((team, index) => (
             <motion.div
               key={team.id}

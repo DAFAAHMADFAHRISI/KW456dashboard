@@ -53,7 +53,7 @@ export const TeamStatsChart: React.FC = () => {
             </p>
           </div>
           <span className="self-start rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 sm:self-auto">
-            5 Tim Utama
+            {TEAM_PROGRESS.length} Tim Utama
           </span>
         </div>
 
