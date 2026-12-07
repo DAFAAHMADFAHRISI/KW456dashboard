@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ChevronRight, UploadCloud, Users, X } from 'lucide-react';
-import { TEAM_PROGRESS } from '../../data/mockData';
+import { Calendar, CheckCircle2, ChevronRight, UploadCloud, Users, X } from 'lucide-react';
+import { INTERNSHIP_PERIOD, TEAM_PROGRESS } from '../../data/mockData';
 import type { TeamProgressItem } from '../../types';
 import { Badge, type BadgeVariant } from '../ui/Badge';
 
@@ -17,6 +17,7 @@ const STATUS_VARIANT: Record<TeamProgressItem['status'], BadgeVariant> = {
   'On Track': 'info',
   Completed: 'success',
   'At Risk': 'warning',
+  'Belum Ada Info': 'neutral',
 };
 
 function getInitials(name: string): string {
@@ -51,7 +52,11 @@ export const TeamProgress: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+              <Calendar className="h-3.5 w-3.5 text-emerald-600" />
+              {INTERNSHIP_PERIOD.shortLabel}
+            </span>
             <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
               <Users className="h-3.5 w-3.5 text-slate-500" />
               {TEAM_PROGRESS.length} Tim Aktif

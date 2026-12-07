@@ -12,6 +12,13 @@ import type {
   UserProfile,
 } from '../types';
 
+export const INTERNSHIP_PERIOD = {
+  label: '16 November 2026 – 15 Mei 2027',
+  shortLabel: '16 Nov 2026 – 15 Mei 2027',
+  cycle: 'Evaluasi Setiap 2 Minggu',
+  totalPeriods: 13,
+};
+
 export const CURRENT_USER: UserProfile = {
   name: 'Dafa Ahmad Fahrisi',
   role: 'Head of Operations',
@@ -231,6 +238,24 @@ export const RECENT_ACTIVITIES: ActivityRecord[] = [
     date: '16 - 27 Nov 2026',
     status: 'Selesai',
   },
+  {
+    id: 'act-01',
+    no: 2,
+    name: 'Digitasi Otomatis',
+    category: 'Tim 1 (IT) • Digitasi & Arsip',
+    user: { name: 'Tim 1 (IT)', initials: 'T1', role: 'Lead: Dafa Ahmad Fahrisi' },
+    date: '30 Nov - 13 Des 2026',
+    status: 'Proses',
+  },
+  {
+    id: 'act-02',
+    no: 3,
+    name: 'Monitoring Kinerja Peserta',
+    category: 'Tim 2 (IT) • Monitoring & Evaluasi',
+    user: { name: 'Tim 2 (IT)', initials: 'T2', role: 'Lead: Windi Wulandari' },
+    date: '30 Nov - 13 Des 2026',
+    status: 'Proses',
+  },
 ];
 
 export const RECENT_UPDATES: UpdateItem[] = [
@@ -313,7 +338,7 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
   {
     id: 'team-1',
     teamNumber: 'Tim 1',
-    name: 'Tim Digitasi & Arsip',
+    name: 'Tim IT — Digitasi & Arsip',
     lead: 'Dafa Ahmad Fahrisi',
     membersCount: 4,
     members: [
@@ -322,17 +347,17 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
       'A. Fadillah',
       'Lailatul Qomariyah',
     ],
-    uploadedCount: 38,
-    completedTasks: 38,
-    totalTasks: 38,
-    progress: 100,
-    status: 'Completed',
+    uploadedCount: 1,
+    completedTasks: 1,
+    totalTasks: 3,
+    progress: 33,
+    status: 'On Track',
     accentColor: 'indigo',
   },
   {
     id: 'team-2',
     teamNumber: 'Tim 2',
-    name: 'Tim Monitoring & Evaluasi',
+    name: 'Tim IT — Monitoring & Evaluasi',
     lead: 'Windi Wulandari',
     membersCount: 4,
     members: [
@@ -341,11 +366,11 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
       'Kun Fadhilah Aini',
       'Agiel Maula',
     ],
-    uploadedCount: 38,
-    completedTasks: 38,
-    totalTasks: 38,
-    progress: 100,
-    status: 'Completed',
+    uploadedCount: 1,
+    completedTasks: 1,
+    totalTasks: 3,
+    progress: 33,
+    status: 'On Track',
     accentColor: 'emerald',
   },
   {
@@ -362,11 +387,11 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
       'Sofiatul Jannah',
       'Faiz Damara',
     ],
-    uploadedCount: 38,
-    completedTasks: 38,
-    totalTasks: 38,
-    progress: 100,
-    status: 'Completed',
+    uploadedCount: 0,
+    completedTasks: 0,
+    totalTasks: 3,
+    progress: 0,
+    status: 'Belum Ada Info',
     accentColor: 'sky',
   },
   {
@@ -384,11 +409,11 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
       'Moh. Noer Dandy Maulana',
       'Sirojuddin',
     ],
-    uploadedCount: 38,
-    completedTasks: 38,
-    totalTasks: 38,
-    progress: 100,
-    status: 'Completed',
+    uploadedCount: 0,
+    completedTasks: 0,
+    totalTasks: 3,
+    progress: 0,
+    status: 'Belum Ada Info',
     accentColor: 'amber',
   },
 ];
