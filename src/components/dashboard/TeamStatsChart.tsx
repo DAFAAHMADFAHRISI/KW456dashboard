@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Clock } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -13,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { TEAM_PROGRESS } from '../../data/mockData';
+import { INTERNSHIP_PERIOD, TEAM_PROGRESS } from '../../data/mockData';
 
 const TEAM_COLORS = ['#4f46e5', '#10b981', '#0ea5e9', '#f59e0b', '#7c3aed'];
 
@@ -46,15 +47,21 @@ export const TeamStatsChart: React.FC = () => {
         <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
             <h3 className="font-display text-base font-bold text-slate-900">
-              Statistik Pengumpulan & Target Tim
+              Statistik Pengumpulan &amp; Target Tim
             </h3>
             <p className="text-xs text-slate-500">
-              Perbandingan jumlah pengumpulan yang sudah di-upload terhadap target masing-masing tim
+              Perbandingan pengumpulan terhadap target tugas per 2 minggu ({INTERNSHIP_PERIOD.label})
             </p>
           </div>
-          <span className="self-start rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 sm:self-auto">
-            {TEAM_PROGRESS.length} Tim Utama
-          </span>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+              <Clock className="h-3.5 w-3.5 text-slate-500" />
+              Per 2 Minggu
+            </span>
+            <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+              {TEAM_PROGRESS.length} Tim Utama
+            </span>
+          </div>
         </div>
 
         <div className="h-72 w-full">
@@ -121,7 +128,7 @@ export const TeamStatsChart: React.FC = () => {
             Distribusi Pengumpulan
           </h3>
           <p className="text-xs text-slate-500">
-            Proporsi pengumpulan dari total 5 tim
+            Proporsi pengumpulan dari total {TEAM_PROGRESS.length} tim
           </p>
         </div>
 

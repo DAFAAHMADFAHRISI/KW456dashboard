@@ -113,6 +113,6 @@ export interface TeamProgressItem {
   completedTasks: number;
   totalTasks: number;
   progress: number;
-  status: 'On Track' | 'At Risk' | 'Completed';
+  status: 'On Track' | 'At Risk' | 'Completed' | 'Belum Ada Info';
   accentColor: 'indigo' | 'sky' | 'emerald' | 'amber' | 'violet';
 }
