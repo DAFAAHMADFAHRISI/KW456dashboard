@@ -283,7 +283,7 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
     membersCount: 4,
     members: [
       'Dafa Ahmad Fahrisi',
-      'Windi Wulandari',
+      'Rizqiya Iyada',
       'A. Fadillah',
       'Lailatul Qomariyah',
     ],
@@ -298,10 +298,10 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
     id: 'team-2',
     teamNumber: 'Tim 2',
     name: 'Tim Monitoring & Evaluasi',
-    lead: 'Rizqiya Iyada',
+    lead: 'Windi Wulandari',
     membersCount: 4,
     members: [
-      'Rizqiya Iyada',
+      'Windi Wulandari',
       "Muhammad Haikal Abda'u",
       'Kun Fadhilah Aini',
       'Agiel Maula',
