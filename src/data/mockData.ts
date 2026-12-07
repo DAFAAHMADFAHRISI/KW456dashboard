@@ -22,24 +22,59 @@ export const CURRENT_USER: UserProfile = {
 };
 
 export const SIDEBAR_NAV_ITEMS: NavItem[] = [
-  { id: 'dashboard', label: 'Dashboard', href: '/' },
+  {
+    id: 'dashboard',
+    label: 'Dashboard',
+    href: '/',
+    description:
+      'Pusat pemantauan utama KW 456 yang menampilkan ringkasan statistik peserta magang, progres tiap tim, grafik capaian proyek, dan daftar aktivitas terbaru.',
+  },
   {
     id: 'digitasi-otomatis',
     label: 'Digitasi Otomatis',
     href: 'https://digitasiotomatisbatch3.netlify.app/',
     external: true,
+    description:
+      'Aplikasi otomasi proses digitasi bidang tanah dan dokumen pertanahan untuk mempercepat pengolahan data spasial secara akurat.',
   },
   {
     id: 'dokumentasi-magang',
     label: 'Dokumentasi Magang',
     href: 'https://maganghubbpnsampangbatch3.netlify.app/',
     external: true,
+    description:
+      'Portal dokumentasi kegiatan, laporan, dan arsip pelaksanaan program magang di Kantor Pertanahan (ATR/BPN) Sampang Batch 3.',
   },
   {
     id: 'animasi-tangan',
     label: 'Animasi Tangan',
     href: 'https://masibacth3.netlify.app/',
     external: true,
+    description:
+      'Aplikasi interaktif berbasis animasi tangan untuk visualisasi, edukasi, dan presentasi materi Batch 3.',
+  },
+];
+
+export const DASHBOARD_LAYOUT_NOTES: { title: string; description: string }[] = [
+  {
+    title: 'Ringkasan Statistik',
+    description:
+      'Menampilkan jumlah peserta magang aktif beserta pembagian tim dan total proyek yang sedang berjalan.',
+  },
+  {
+    title: 'Progres Per Tim',
+    description:
+      'Menampilkan status capaian dan daftar anggota masing-masing tim operasional (Tim 1 hingga Tim 4).',
+  },
+  {
+    title: 'Statistik Capaian & Pengumpulan Tim',
+    description:
+      'Visualisasi grafik perbandingan target dan hasil pengumpulan tugas dari seluruh tim.',
+  },
+  {
+    title: 'Aktivitas & Tugas Terbaru',
+    description:
+      'Tabel riwayat aktivitas operasional lengkap dengan filter status, pencarian lokal, dan detail tiap aktivitas.',
   },
 ];
 
@@ -283,7 +318,7 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
     membersCount: 4,
     members: [
       'Dafa Ahmad Fahrisi',
-      'Windi Wulandari',
+      'Rizqiya Iyada',
       'A. Fadillah',
       'Lailatul Qomariyah',
     ],
@@ -298,10 +333,10 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
     id: 'team-2',
     teamNumber: 'Tim 2',
     name: 'Tim Monitoring & Evaluasi',
-    lead: 'Rizqiya Iyada',
+    lead: 'Windi Wulandari',
     membersCount: 4,
     members: [
-      'Rizqiya Iyada',
+      'Windi Wulandari',
       "Muhammad Haikal Abda'u",
       'Kun Fadhilah Aini',
       'Agiel Maula',

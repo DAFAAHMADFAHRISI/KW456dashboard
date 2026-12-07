@@ -13,7 +13,6 @@ import type { ActivityRecord } from '../types';
 
 export const Dashboard: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
-  const [globalSearch, setGlobalSearch] = useState('');
   const [selectedActivity, setSelectedActivity] = useState<ActivityRecord | null>(null);
 
   useEffect(() => {
@@ -24,10 +23,7 @@ export const Dashboard: React.FC = () => {
   }, []);
 
   return (
-    <DashboardLayout
-      globalSearch={globalSearch}
-      onGlobalSearchChange={setGlobalSearch}
-    >
+    <DashboardLayout>
       <AnimatePresence mode="wait">
         {isLoading ? (
           <motion.div
@@ -64,7 +60,6 @@ export const Dashboard: React.FC = () => {
 
             {/* Aktivitas & Tugas Terbaru */}
             <RecentActivities
-              externalSearch={globalSearch}
               onInspectActivity={setSelectedActivity}
             />
           </motion.div>

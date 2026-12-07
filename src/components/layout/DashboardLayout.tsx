@@ -6,14 +6,10 @@ import { SIDEBAR_NAV_ITEMS } from '../../data/mockData';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
-  globalSearch?: string;
-  onGlobalSearchChange?: (val: string) => void;
 }
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   children,
-  globalSearch = '',
-  onGlobalSearchChange = () => {},
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -45,8 +41,6 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar
           onOpenMobileMenu={() => setMobileOpen(true)}
-          globalSearch={globalSearch}
-          onGlobalSearchChange={onGlobalSearchChange}
           activeNavLabel={currentItem.label}
         />
 

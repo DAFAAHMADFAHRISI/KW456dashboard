@@ -12,7 +12,7 @@ import type { ActivityRecord, ActivityStatus } from '../../types';
 import { Badge, STATUS_BADGE_MAP } from '../ui/Badge';
 
 interface RecentActivitiesProps {
-  externalSearch: string;
+  externalSearch?: string;
   onInspectActivity: (activity: ActivityRecord) => void;
 }
 
@@ -27,7 +27,7 @@ const STATUS_OPTIONS: ('Semua' | ActivityStatus)[] = [
 const PAGE_SIZE = 5;
 
 export const RecentActivities: React.FC<RecentActivitiesProps> = ({
-  externalSearch,
+  externalSearch = '',
   onInspectActivity,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
