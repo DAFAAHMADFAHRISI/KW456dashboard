@@ -318,7 +318,7 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
     membersCount: 4,
     members: [
       'Dafa Ahmad Fahrisi',
-      'Rizqiya Iyada',
+      'Rizqiya Ivada',
       'A. Fadillah',
       'Lailatul Qomariyah',
     ],
