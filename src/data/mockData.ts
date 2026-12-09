@@ -644,10 +644,10 @@ export const TEAM_PROGRESS: TeamProgressItem[] = [
       'Agiel Maula',
 
     ],
-    uploadedCount: 1,
-    completedTasks: 1,
+    uploadedCount: 2,
+    completedTasks: 2,
     totalTasks: 3,
-    progress: 33,
+    progress: 66.67,
     status: 'On Track',
     accentColor: 'indigo',
   },
