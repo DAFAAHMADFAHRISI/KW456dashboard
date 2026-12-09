@@ -68,7 +68,7 @@ export const AnalyticsChart: React.FC = () => {
                   <motion.span
                     layoutId="periodFilterPill"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-indigo-600 shadow-xs"
+                    className="absolute inset-0 rounded-lg bg-brand-blue shadow-xs"
                   />
                 )}
                 <span className="relative z-10">{option.label}</span>
@@ -91,7 +91,7 @@ export const AnalyticsChart: React.FC = () => {
                 Perbandingan volume aktivitas aktual terhadap target sistem
               </p>
             </div>
-            <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+            <span className="rounded-lg bg-brand-blue-50 px-2.5 py-1 text-xs font-semibold text-brand-blue">
               {PERIOD_OPTIONS.find((p) => p.value === period)?.label}
             </span>
           </div>
@@ -134,9 +134,9 @@ export const AnalyticsChart: React.FC = () => {
                   type="monotone"
                   dataKey="aktivitas"
                   name="Aktivitas Aktual"
-                  stroke="#4f46e5"
+                  stroke="rgb(0, 60, 119)"
                   strokeWidth={2.5}
-                  dot={{ r: 3.5, fill: '#4f46e5', strokeWidth: 2, stroke: '#fff' }}
+                  dot={{ r: 3.5, fill: 'rgb(0, 60, 119)', strokeWidth: 2, stroke: '#fff' }}
                   activeDot={{ r: 5.5 }}
                   animationDuration={650}
                 />
@@ -144,7 +144,7 @@ export const AnalyticsChart: React.FC = () => {
                   type="monotone"
                   dataKey="target"
                   name="Target Harian/Periode"
-                  stroke="#94a3b8"
+                  stroke="rgb(255, 194, 23)"
                   strokeWidth={2}
                   strokeDasharray="5 5"
                   dot={false}
@@ -277,7 +277,7 @@ export const AnalyticsChart: React.FC = () => {
               <Bar
                 dataKey="operasional"
                 name="Operasional"
-                fill="#4f46e5"
+                fill="rgb(0, 60, 119)"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={36}
                 animationDuration={650}
@@ -285,7 +285,7 @@ export const AnalyticsChart: React.FC = () => {
               <Bar
                 dataKey="pengembangan"
                 name="Pengembangan"
-                fill="#0ea5e9"
+                fill="rgb(255, 194, 23)"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={36}
                 animationDuration={650}

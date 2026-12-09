@@ -48,10 +48,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const isCollapsed = !isMobile && collapsed;
 
     return (
-      <div className="flex h-full flex-col bg-slate-900 text-slate-300 select-none">
+      <div className="flex h-full flex-col bg-brand-blue text-blue-100/90 select-none">
         {/* Brand Header */}
         <div
-          className={`flex h-16 shrink-0 items-center border-b border-slate-800/80 px-4 ${
+          className={`flex h-16 shrink-0 items-center border-b border-white/15 px-4 ${
             isCollapsed ? 'justify-center' : 'justify-between'
           }`}
         >
@@ -59,7 +59,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <img
               src="/logo-atr-bpn.jpg"
               alt="Logo KW 456"
-              className="h-9 w-9 shrink-0 rounded-full object-cover shadow-md ring-1 ring-white/20"
+              className="h-9 w-9 shrink-0 rounded-full object-cover shadow-md ring-2 ring-brand-gold/80"
             />
             {!isCollapsed && (
               <motion.div
@@ -72,7 +72,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <div className="font-display text-base font-bold tracking-tight text-white">
                   KW 456
                 </div>
-                <div className="text-[11px] font-medium text-slate-400">
+                <div className="text-[11px] font-semibold text-brand-gold">
                   Enterprise Suite
                 </div>
               </motion.div>
@@ -83,7 +83,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               type="button"
               onClick={onCloseMobile}
-              className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+              className="rounded-lg p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-brand-gold"
               aria-label="Tutup menu"
             >
               <X className="h-5 w-5" />
@@ -93,7 +93,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={onToggleCollapse}
-                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+                className="rounded-lg p-1.5 text-white/70 transition-colors hover:bg-white/10 hover:text-brand-gold"
                 title="Perkecil sidebar"
                 aria-label="Perkecil sidebar"
               >
@@ -105,11 +105,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Expand button when collapsed */}
         {isCollapsed && (
-          <div className="flex justify-center border-b border-slate-800/60 py-2.5">
+          <div className="flex justify-center border-b border-white/15 py-2.5">
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+              className="rounded-lg p-2 text-white/70 transition-colors hover:bg-white/10 hover:text-brand-gold"
               title="Perluas sidebar"
               aria-label="Perluas sidebar"
             >
@@ -121,7 +121,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Navigation Menu */}
         <div className="flex-1 overflow-y-auto px-3 py-4">
           {!isCollapsed && (
-            <div className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+            <div className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-brand-gold/80 uppercase">
               Menu Utama
             </div>
           )}
@@ -142,18 +142,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       if (isMobile) onCloseMobile();
                     }}
                     title={isCollapsed ? item.label : undefined}
-                    className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800/70 hover:text-slate-100 ${
+                    className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-brand-gold ${
                       isCollapsed ? 'justify-center' : 'justify-between'
                     }`}
                   >
                     <span className="relative z-10 flex items-center gap-3 text-left">
-                      <Icon className="h-[18px] w-[18px] shrink-0 text-slate-400 transition-transform duration-150 group-hover:scale-105 group-hover:text-slate-200" />
+                      <Icon className="h-[18px] w-[18px] shrink-0 text-white/70 transition-transform duration-150 group-hover:scale-105 group-hover:text-brand-gold" />
                       {!isCollapsed && (
                         <span className="leading-snug">{item.label}</span>
                       )}
                     </span>
                     {!isCollapsed && (
-                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-slate-500 transition-colors group-hover:text-slate-300" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0 text-white/50 transition-colors group-hover:text-brand-gold" />
                     )}
                   </a>
                 );
@@ -168,26 +168,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     if (isMobile) onCloseMobile();
                   }}
                   title={isCollapsed ? item.label : undefined}
-                  className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                  className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
                     isCollapsed ? 'justify-center' : 'justify-between'
                   } ${
                     isActive
-                      ? 'text-white'
-                      : 'text-slate-400 hover:bg-slate-800/70 hover:text-slate-100'
+                      ? 'text-brand-blue'
+                      : 'text-white/80 hover:bg-white/10 hover:text-brand-gold'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId={isMobile ? 'activeNavMobile' : 'activeNavDesktop'}
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-indigo-600/95 shadow-sm shadow-indigo-900/40"
+                      className="absolute inset-0 rounded-xl bg-brand-gold shadow-sm shadow-black/20"
                     />
                   )}
 
                   <span className="relative z-10 flex items-center gap-3 text-left">
                     <Icon
                       className={`h-[18px] w-[18px] shrink-0 transition-transform duration-150 group-hover:scale-105 ${
-                        isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
+                        isActive ? 'text-brand-blue' : 'text-white/70 group-hover:text-brand-gold'
                       }`}
                     />
                     {!isCollapsed && (
@@ -199,8 +199,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <span
                       className={`relative z-10 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                         isActive
-                          ? 'bg-white/20 text-white'
-                          : 'bg-slate-800 text-slate-300'
+                          ? 'bg-brand-blue text-brand-gold'
+                          : 'bg-white/15 text-white'
                       }`}
                     >
                       {item.badge}
@@ -222,7 +222,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         initial={false}
         animate={{ width: collapsed ? 80 : 260 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden h-screen shrink-0 border-r border-slate-800 lg:sticky lg:top-0 lg:block"
+        className="hidden h-screen shrink-0 border-r border-brand-blue-dark lg:sticky lg:top-0 lg:block"
       >
         {renderSidebarContent(false)}
       </motion.aside>

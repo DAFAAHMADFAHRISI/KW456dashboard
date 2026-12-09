@@ -16,7 +16,13 @@ import {
 } from 'recharts';
 import { INTERNSHIP_PERIOD, TEAM_PROGRESS } from '../../data/mockData';
 
-const TEAM_COLORS = ['#4f46e5', '#10b981', '#0ea5e9', '#f59e0b', '#7c3aed'];
+const TEAM_COLORS = [
+  'rgb(0, 60, 119)',
+  'rgb(255, 194, 23)',
+  'rgb(26, 92, 158)',
+  'rgb(219, 160, 0)',
+  'rgb(0, 42, 84)',
+];
 
 export const TeamStatsChart: React.FC = () => {
   const barData = TEAM_PROGRESS.map((team) => ({
@@ -58,7 +64,7 @@ export const TeamStatsChart: React.FC = () => {
               <Clock className="h-3.5 w-3.5 text-slate-500" />
               Per 2 Minggu
             </span>
-            <span className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">
+            <span className="rounded-lg bg-brand-blue-50 px-2.5 py-1 text-xs font-semibold text-brand-blue">
               {TEAM_PROGRESS.length} Tim Utama
             </span>
           </div>
@@ -103,7 +109,7 @@ export const TeamStatsChart: React.FC = () => {
               <Bar
                 dataKey="selesai"
                 name="Sudah Upload"
-                fill="#4f46e5"
+                fill="rgb(0, 60, 119)"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={36}
                 animationDuration={650}
@@ -111,7 +117,7 @@ export const TeamStatsChart: React.FC = () => {
               <Bar
                 dataKey="target"
                 name="Target Tugas"
-                fill="#cbd5e1"
+                fill="rgb(255, 194, 23)"
                 radius={[6, 6, 0, 0]}
                 maxBarSize={36}
                 animationDuration={650}
