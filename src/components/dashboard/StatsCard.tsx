@@ -28,28 +28,28 @@ const ACCENT_MAP: Record<
   { bg: string; text: string; stroke: string; fill: string }
 > = {
   indigo: {
-    bg: 'bg-indigo-50',
-    text: 'text-indigo-600',
-    stroke: '#4f46e5',
-    fill: '#e0e7ff',
+    bg: 'bg-brand-blue-50',
+    text: 'text-brand-blue',
+    stroke: 'rgb(0, 60, 119)',
+    fill: 'rgb(214, 228, 243)',
   },
   sky: {
-    bg: 'bg-sky-50',
-    text: 'text-sky-600',
-    stroke: '#0284c7',
-    fill: '#e0f2fe',
+    bg: 'bg-brand-blue-50',
+    text: 'text-brand-blue',
+    stroke: 'rgb(0, 60, 119)',
+    fill: 'rgb(214, 228, 243)',
   },
   emerald: {
-    bg: 'bg-emerald-50',
-    text: 'text-emerald-600',
-    stroke: '#059669',
-    fill: '#d1fae5',
+    bg: 'bg-brand-gold-50',
+    text: 'text-brand-gold-text',
+    stroke: 'rgb(255, 194, 23)',
+    fill: 'rgb(255, 238, 184)',
   },
   amber: {
-    bg: 'bg-amber-50',
-    text: 'text-amber-600',
-    stroke: '#d97706',
-    fill: '#fef3c7',
+    bg: 'bg-brand-gold-50',
+    text: 'text-brand-gold-text',
+    stroke: 'rgb(255, 194, 23)',
+    fill: 'rgb(255, 238, 184)',
   },
 };
 
@@ -68,7 +68,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({ data, index }) => {
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={{ y: -3 }}
-      className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow duration-200 hover:border-slate-300/80 hover:shadow-md"
+      className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow duration-200 hover:border-brand-blue/30 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -92,7 +92,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({ data, index }) => {
           <span
             className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold ${
               isPositive
-                ? 'bg-emerald-50 text-emerald-700'
+                ? 'bg-brand-gold-50 text-brand-blue ring-1 ring-inset ring-brand-gold/40'
                 : 'bg-rose-50 text-rose-700'
             }`}
           >

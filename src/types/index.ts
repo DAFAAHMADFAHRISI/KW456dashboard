@@ -77,6 +77,11 @@ export interface ActivityRecord {
   };
   date: string;
   status: ActivityStatus;
+  description?: string;
+  location?: string;
+  deliverable?: string;
+  highlights?: string[];
+  notes?: string;
 }
 
 export interface UpdateItem {

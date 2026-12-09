@@ -26,28 +26,28 @@ const QUICK_ACTION_ITEMS = [
     label: 'Proyek Baru',
     description: 'Inisiasi ruang kerja',
     icon: FolderPlus,
-    color: 'bg-indigo-50 text-indigo-600',
+    color: 'bg-brand-blue-50 text-brand-blue',
   },
   {
     id: 'add-member',
     label: 'Undang Tim',
     description: 'Kelola akses anggota',
     icon: UserPlus,
-    color: 'bg-sky-50 text-sky-600',
+    color: 'bg-brand-gold-50 text-brand-gold-text',
   },
   {
     id: 'export-report',
     label: 'Ekspor CSV',
     description: 'Unduh data periode',
     icon: FileSpreadsheet,
-    color: 'bg-emerald-50 text-emerald-600',
+    color: 'bg-brand-blue-50 text-brand-blue',
   },
   {
     id: 'security-check',
     label: 'Audit Sistem',
     description: 'Pindai kepatuhan',
     icon: ShieldAlert,
-    color: 'bg-amber-50 text-amber-600',
+    color: 'bg-brand-gold-50 text-brand-gold-text',
   },
 ];
 
@@ -65,7 +65,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({ onAction }) => {
           <h3 className="font-display text-sm font-bold text-slate-900">
             Quick Actions
           </h3>
-          <Sparkles className="h-4 w-4 text-indigo-500" />
+          <Sparkles className="h-4 w-4 text-brand-gold-dark" />
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -78,7 +78,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({ onAction }) => {
                 whileTap={{ scale: 0.98 }}
                 type="button"
                 onClick={() => onAction(action.label)}
-                className="flex flex-col items-start rounded-xl border border-slate-200/70 bg-slate-50/50 p-3 text-left transition-colors hover:border-indigo-200 hover:bg-indigo-50/40"
+                className="flex flex-col items-start rounded-xl border border-slate-200/70 bg-slate-50/50 p-3 text-left transition-colors hover:border-brand-blue/30 hover:bg-brand-blue-50/50"
               >
                 <div
                   className={`mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg ${action.color}`}
@@ -118,7 +118,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({ onAction }) => {
                   initial={{ width: 0 }}
                   animate={{ width: `${metric.progress}%` }}
                   transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full rounded-full bg-indigo-600"
+                  className="h-full rounded-full bg-brand-blue"
                 />
               </div>
               <p className="mt-1 text-[11px] text-slate-400">{metric.sublabel}</p>

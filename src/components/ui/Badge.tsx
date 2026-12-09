@@ -12,16 +12,16 @@ interface BadgeProps {
 
 const VARIANT_STYLES: Record<BadgeVariant, string> = {
   success: 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
-  info: 'bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/20',
-  warning: 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20',
+  info: 'bg-brand-blue-50 text-brand-blue ring-1 ring-inset ring-brand-blue/25',
+  warning: 'bg-brand-gold-50 text-brand-gold-text ring-1 ring-inset ring-brand-gold/50',
   danger: 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/20',
   neutral: 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20',
 };
 
 const DOT_STYLES: Record<BadgeVariant, string> = {
   success: 'bg-emerald-500',
-  info: 'bg-sky-500',
-  warning: 'bg-amber-500',
+  info: 'bg-brand-blue',
+  warning: 'bg-brand-gold',
   danger: 'bg-rose-500',
   neutral: 'bg-slate-500',
 };
