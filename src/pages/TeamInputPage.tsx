@@ -158,9 +158,14 @@ export const TeamInputPage: React.FC = () => {
   );
 
   const visibleUploads = useMemo(() => {
-    if (!isAdmin || filterTeam === 'all') return uploads;
+    if (!isAdmin) {
+      return profile?.team_id
+        ? uploads.filter((item) => item.team_id === profile.team_id)
+        : [];
+    }
+    if (filterTeam === 'all') return uploads;
     return uploads.filter((item) => item.team_id === filterTeam);
-  }, [uploads, isAdmin, filterTeam]);
+  }, [uploads, isAdmin, filterTeam, profile?.team_id]);
 
   const resetForm = () => {
     setEditingId(null);

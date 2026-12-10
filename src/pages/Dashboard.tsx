@@ -8,7 +8,6 @@ import { StatsCard } from '../components/dashboard/StatsCard';
 import { TeamProgress } from '../components/dashboard/TeamProgress';
 import { TeamStatsChart } from '../components/dashboard/TeamStatsChart';
 import { DashboardSkeleton } from '../components/ui/Skeleton';
-import { useAuth } from '../context/AuthContext';
 import { STATS_CARDS, TEAM_PROGRESS } from '../data/mockData';
 import {
   fetchTeams,
@@ -23,7 +22,6 @@ import type {
 } from '../types';
 
 export const Dashboard: React.FC = () => {
-  const { user, loading: authLoading } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
   const [selectedActivity, setSelectedActivity] = useState<ActivityRecord | null>(null);
   const [isParticipantsOpen, setIsParticipantsOpen] = useState(false);
@@ -32,8 +30,6 @@ export const Dashboard: React.FC = () => {
   const [uploads, setUploads] = useState<TeamUploadRecord[]>([]);
 
   useEffect(() => {
-    if (authLoading) return;
-
     let active = true;
 
     const loadDashboardData = async () => {
@@ -45,7 +41,7 @@ export const Dashboard: React.FC = () => {
       try {
         const [teamsData, uploadsData] = await Promise.all([
           fetchTeams().catch(() => TEAM_PROGRESS),
-          user ? fetchTeamUploads().catch(() => []) : Promise.resolve([]),
+          fetchTeamUploads().catch(() => []),
         ]);
 
         if (!active) return;
@@ -63,7 +59,7 @@ export const Dashboard: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [authLoading, user]);
+  }, []);
 
   const teamsWithProgress = useMemo<TeamProgressItem[]>(() => {
     return baseTeams.map((team) => {
@@ -148,14 +144,12 @@ export const Dashboard: React.FC = () => {
         return {
           ...card,
           value: String(uploads.length),
-          changeLabel: user
-            ? 'data tersimpan di Supabase'
-            : 'login untuk melihat data tim',
+          changeLabel: 'data tersimpan di Supabase',
         };
       }
       return card;
     });
-  }, [baseTeams, uploads.length, user]);
+  }, [baseTeams, uploads.length]);
 
   return (
     <DashboardLayout>
