@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { ActivityDetailModal } from '../components/dashboard/ActivityDetailModal';
+import { ParticipantsModal } from '../components/dashboard/ParticipantsModal';
 import { RecentActivities } from '../components/dashboard/RecentActivities';
 import { StatsCard } from '../components/dashboard/StatsCard';
 import { TeamProgress } from '../components/dashboard/TeamProgress';
@@ -13,6 +14,7 @@ import type { ActivityRecord } from '../types';
 export const Dashboard: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedActivity, setSelectedActivity] = useState<ActivityRecord | null>(null);
+  const [isParticipantsOpen, setIsParticipantsOpen] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -46,7 +48,16 @@ export const Dashboard: React.FC = () => {
             <section aria-label="Ringkasan Statistik">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {STATS_CARDS.map((card, index) => (
-                  <StatsCard key={card.id} data={card} index={index} />
+                  <StatsCard
+                    key={card.id}
+                    data={card}
+                    index={index}
+                    onClick={
+                      card.id === 'stat-users'
+                        ? () => setIsParticipantsOpen(true)
+                        : undefined
+                    }
+                  />
                 ))}
               </div>
             </section>
@@ -69,6 +80,12 @@ export const Dashboard: React.FC = () => {
       <ActivityDetailModal
         activity={selectedActivity}
         onClose={() => setSelectedActivity(null)}
+      />
+
+      {/* Modal Daftar Peserta Magang */}
+      <ParticipantsModal
+        isOpen={isParticipantsOpen}
+        onClose={() => setIsParticipantsOpen(false)}
       />
     </DashboardLayout>
   );
