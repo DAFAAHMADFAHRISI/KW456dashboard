@@ -47,7 +47,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
   {
     id: 'arsip-digital',
     label: 'Arsip Digital',
-    href: 'https://arsipdigitalpertanahanspg.netlify.app/',
+    href: 'https://arsipdigitalpertanahan.netlify.app/',
     external: true,
     description:
       'Aplikasi pengelolaan dan pencarian arsip digital dokumen pertanahan Kantor Pertanahan (ATR/BPN) Sampang.',
