@@ -45,6 +45,14 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
       'Aplikasi otomasi proses digitasi bidang tanah dan dokumen pertanahan untuk mempercepat pengolahan data spasial secara akurat.',
   },
   {
+    id: 'arsip-digital',
+    label: 'Arsip Digital',
+    href: 'https://arsipdigitalpertanahanspg.netlify.app/',
+    external: true,
+    description:
+      'Aplikasi pengelolaan dan pencarian arsip digital dokumen pertanahan Kantor Pertanahan (ATR/BPN) Sampang.',
+  },
+  {
     id: 'dokumentasi-magang',
     label: 'Dokumentasi Magang',
     href: 'https://maganghubbpnsampangbatch3.netlify.app/',

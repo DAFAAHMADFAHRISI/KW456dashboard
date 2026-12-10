@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  Archive,
   BookOpen,
   ExternalLink,
   Hand,
@@ -47,6 +48,7 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   'swaploatting-otomatis': RefreshCw,
   'dokumentasi-magang': BookOpen,
   'animasi-tangan': Hand,
+  'arsip-digital': Archive,
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
