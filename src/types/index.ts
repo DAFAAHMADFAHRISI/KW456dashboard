@@ -82,6 +82,8 @@ export interface ActivityRecord {
   deliverable?: string;
   highlights?: string[];
   notes?: string;
+  fileUrl?: string;
+  filePath?: string;
 }
 
 export interface UpdateItem {

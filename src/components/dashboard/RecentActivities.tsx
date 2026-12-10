@@ -9,11 +9,13 @@ import {
   Users,
 } from 'lucide-react';
 import { RECENT_ACTIVITIES, TEAM_PROGRESS } from '../../data/mockData';
-import type { ActivityRecord, ActivityStatus } from '../../types';
+import type { ActivityRecord, ActivityStatus, TeamProgressItem } from '../../types';
 import { Badge, STATUS_BADGE_MAP } from '../ui/Badge';
 
 interface RecentActivitiesProps {
   externalSearch?: string;
+  activities?: ActivityRecord[];
+  teams?: TeamProgressItem[];
   onInspectActivity: (activity: ActivityRecord) => void;
 }
 
@@ -24,8 +26,6 @@ const STATUS_OPTIONS: ('Semua' | ActivityStatus)[] = [
   'Tertunda',
   'Dibatalkan',
 ];
-
-const TEAM_OPTIONS = TEAM_PROGRESS.map((team) => team.teamNumber);
 
 const PAGE_SIZE = 10;
 
@@ -38,8 +38,11 @@ function matchesTeamFilter(item: ActivityRecord, teamFilter: string): boolean {
 
 export const RecentActivities: React.FC<RecentActivitiesProps> = ({
   externalSearch = '',
+  activities = RECENT_ACTIVITIES,
+  teams = TEAM_PROGRESS,
   onInspectActivity,
 }) => {
+  const teamOptions = useMemo(() => teams.map((team) => team.teamNumber), [teams]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'Semua' | ActivityStatus>('Semua');
   const [teamFilter, setTeamFilter] = useState<string>('Semua');
@@ -48,7 +51,7 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
   const effectiveSearch = (searchQuery || externalSearch).trim().toLowerCase();
 
   const filteredActivities = useMemo(() => {
-    return RECENT_ACTIVITIES.filter((item) => {
+    return activities.filter((item) => {
       const matchesStatus =
         statusFilter === 'Semua' || item.status === statusFilter;
       const matchesTeam = matchesTeamFilter(item, teamFilter);
@@ -59,7 +62,7 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
         item.category.toLowerCase().includes(effectiveSearch);
       return matchesStatus && matchesTeam && matchesQuery;
     });
-  }, [effectiveSearch, statusFilter, teamFilter]);
+  }, [activities, effectiveSearch, statusFilter, teamFilter]);
 
   const totalPages = Math.max(1, Math.ceil(filteredActivities.length / PAGE_SIZE));
 
@@ -113,7 +116,7 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
               className="h-9 appearance-none rounded-xl border border-slate-200 bg-slate-50/80 pr-8 pl-8 text-xs font-medium text-slate-700 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
             >
               <option value="Semua">Semua Tim</option>
-              {TEAM_OPTIONS.map((team) => (
+              {teamOptions.map((team) => (
                 <option key={team} value={team}>
                   {team}
                 </option>

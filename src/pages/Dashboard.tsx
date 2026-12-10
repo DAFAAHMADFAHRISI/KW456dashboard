@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { ActivityDetailModal } from '../components/dashboard/ActivityDetailModal';
@@ -8,20 +8,154 @@ import { StatsCard } from '../components/dashboard/StatsCard';
 import { TeamProgress } from '../components/dashboard/TeamProgress';
 import { TeamStatsChart } from '../components/dashboard/TeamStatsChart';
 import { DashboardSkeleton } from '../components/ui/Skeleton';
-import { STATS_CARDS } from '../data/mockData';
-import type { ActivityRecord } from '../types';
+import { useAuth } from '../context/AuthContext';
+import { STATS_CARDS, TEAM_PROGRESS } from '../data/mockData';
+import {
+  fetchTeams,
+  fetchTeamUploads,
+  isSupabaseConfigured,
+} from '../lib/supabase';
+import type {
+  ActivityRecord,
+  StatCardData,
+  TeamProgressItem,
+  TeamUploadRecord,
+} from '../types';
 
 export const Dashboard: React.FC = () => {
+  const { user, loading: authLoading } = useAuth();
   const [isLoading, setIsLoading] = useState(true);
   const [selectedActivity, setSelectedActivity] = useState<ActivityRecord | null>(null);
   const [isParticipantsOpen, setIsParticipantsOpen] = useState(false);
 
+  const [baseTeams, setBaseTeams] = useState<TeamProgressItem[]>(TEAM_PROGRESS);
+  const [uploads, setUploads] = useState<TeamUploadRecord[]>([]);
+
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 650);
-    return () => window.clearTimeout(timer);
-  }, []);
+    if (authLoading) return;
+
+    let active = true;
+
+    const loadDashboardData = async () => {
+      if (!isSupabaseConfigured) {
+        if (active) setIsLoading(false);
+        return;
+      }
+
+      try {
+        const [teamsData, uploadsData] = await Promise.all([
+          fetchTeams().catch(() => TEAM_PROGRESS),
+          user ? fetchTeamUploads().catch(() => []) : Promise.resolve([]),
+        ]);
+
+        if (!active) return;
+        if (teamsData.length > 0) {
+          setBaseTeams(teamsData);
+        }
+        setUploads(uploadsData);
+      } finally {
+        if (active) setIsLoading(false);
+      }
+    };
+
+    void loadDashboardData();
+
+    return () => {
+      active = false;
+    };
+  }, [authLoading, user]);
+
+  const teamsWithProgress = useMemo<TeamProgressItem[]>(() => {
+    return baseTeams.map((team) => {
+      const teamUploads = uploads.filter((u) => u.team_id === team.id);
+      const totalTasks = teamUploads.length;
+      const completedTasks = teamUploads.filter(
+        (u) => u.status === 'Selesai'
+      ).length;
+      const uploadedCount = completedTasks;
+      const progress =
+        totalTasks > 0
+          ? Math.min(
+              100,
+              Math.round((completedTasks / totalTasks) * 10000) / 100
+            )
+          : 0;
+
+      let status: TeamProgressItem['status'] = 'Belum Ada Info';
+      if (totalTasks > 0) {
+        status = completedTasks >= totalTasks ? 'Completed' : 'On Track';
+      }
+
+      return {
+        ...team,
+        uploadedCount,
+        completedTasks,
+        totalTasks,
+        progress,
+        status,
+      };
+    });
+  }, [baseTeams, uploads]);
+
+  const activities = useMemo<ActivityRecord[]>(() => {
+    return uploads.map((item, idx) => {
+      const team = baseTeams.find((t) => t.id === item.team_id);
+      const teamNumber = team?.teamNumber ?? item.team_id;
+      const teamName = team?.name ?? '';
+
+      return {
+        id: item.id.slice(0, 8).toUpperCase(),
+        no: idx + 1,
+        name: item.title,
+        category: `${teamNumber}${item.category ? ` • ${item.category}` : teamName ? ` • ${teamName}` : ''}`,
+        user: {
+          name: teamNumber,
+          initials: teamNumber.replace(/\D/g, '') || 'T',
+          role: teamName || 'Tim Pelaksana',
+        },
+        date:
+          item.period_date ??
+          new Date(item.created_at).toLocaleDateString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+          }),
+        status: item.status,
+        description: item.description ?? undefined,
+        deliverable: item.file_url ? 'Dokumen / Lampiran Terupload' : undefined,
+        notes: item.file_url ? 'File tersimpan di Supabase Storage' : undefined,
+        fileUrl: item.file_url ?? undefined,
+        filePath: item.file_path ?? undefined,
+      };
+    });
+  }, [uploads, baseTeams]);
+
+  const statsCards = useMemo<StatCardData[]>(() => {
+    const totalParticipants = baseTeams.reduce(
+      (sum, t) => sum + t.membersCount,
+      0
+    );
+
+    return STATS_CARDS.map((card) => {
+      if (card.id === 'stat-users') {
+        return {
+          ...card,
+          value: String(totalParticipants),
+          changeLabel: `terbagi dalam ${baseTeams.length} tim`,
+        };
+      }
+      if (card.id === 'stat-projects') {
+        return {
+          ...card,
+          value: String(uploads.length),
+          changeLabel: user
+            ? 'data tersimpan di Supabase'
+            : 'login untuk melihat data tim',
+        };
+      }
+      return card;
+    });
+  }, [baseTeams, uploads.length, user]);
 
   return (
     <DashboardLayout>
@@ -47,7 +181,7 @@ export const Dashboard: React.FC = () => {
             {/* Statistics Cards */}
             <section aria-label="Ringkasan Statistik">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {STATS_CARDS.map((card, index) => (
+                {statsCards.map((card, index) => (
                   <StatsCard
                     key={card.id}
                     data={card}
@@ -62,14 +196,16 @@ export const Dashboard: React.FC = () => {
               </div>
             </section>
 
-            {/* Progres Per Tim (5 Tim Utama Operasional) */}
-            <TeamProgress />
+            {/* Progres Per Tim */}
+            <TeamProgress teams={teamsWithProgress} />
 
             {/* Statistik Capaian & Pengumpulan Tim */}
-            <TeamStatsChart />
+            <TeamStatsChart teams={teamsWithProgress} />
 
-            {/* Aktivitas & Tugas Terbaru */}
+            {/* Aktivitas & Tugas Terbaru (dari Supabase) */}
             <RecentActivities
+              activities={activities}
+              teams={teamsWithProgress}
               onInspectActivity={setSelectedActivity}
             />
           </motion.div>
@@ -79,12 +215,14 @@ export const Dashboard: React.FC = () => {
       {/* Modal Detail Aktivitas */}
       <ActivityDetailModal
         activity={selectedActivity}
+        teams={teamsWithProgress}
         onClose={() => setSelectedActivity(null)}
       />
 
       {/* Modal Daftar Peserta Magang */}
       <ParticipantsModal
         isOpen={isParticipantsOpen}
+        teams={teamsWithProgress}
         onClose={() => setIsParticipantsOpen(false)}
       />
     </DashboardLayout>

@@ -15,6 +15,7 @@ import {
   YAxis,
 } from 'recharts';
 import { INTERNSHIP_PERIOD, TEAM_PROGRESS } from '../../data/mockData';
+import type { TeamProgressItem } from '../../types';
 
 const TEAM_COLORS = [
   'rgb(0, 60, 119)',
@@ -24,22 +25,28 @@ const TEAM_COLORS = [
   'rgb(0, 42, 84)',
 ];
 
-export const TeamStatsChart: React.FC = () => {
-  const barData = TEAM_PROGRESS.map((team) => ({
+interface TeamStatsChartProps {
+  teams?: TeamProgressItem[];
+}
+
+export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
+  teams = TEAM_PROGRESS,
+}) => {
+  const barData = teams.map((team) => ({
     name: team.teamNumber,
     fullName: team.name,
     selesai: team.uploadedCount,
     target: team.totalTasks,
   }));
 
-  const pieData = TEAM_PROGRESS.map((team, idx) => ({
+  const pieData = teams.map((team, idx) => ({
     name: `${team.teamNumber} (${team.name})`,
     shortName: team.teamNumber,
     value: team.uploadedCount,
     color: TEAM_COLORS[idx % TEAM_COLORS.length],
   }));
 
-  const totalUploaded = TEAM_PROGRESS.reduce((sum, t) => sum + t.uploadedCount, 0);
+  const totalUploaded = teams.reduce((sum, t) => sum + t.uploadedCount, 0);
 
   return (
     <motion.section
@@ -65,7 +72,7 @@ export const TeamStatsChart: React.FC = () => {
               Per 2 Minggu
             </span>
             <span className="rounded-lg bg-brand-blue-50 px-2.5 py-1 text-xs font-semibold text-brand-blue">
-              {TEAM_PROGRESS.length} Tim Utama
+              {teams.length} Tim Utama
             </span>
           </div>
         </div>
@@ -134,7 +141,7 @@ export const TeamStatsChart: React.FC = () => {
             Distribusi Pengumpulan
           </h3>
           <p className="text-xs text-slate-500">
-            Proporsi pengumpulan dari total {TEAM_PROGRESS.length} tim
+            Proporsi pengumpulan dari total {teams.length} tim
           </p>
         </div>
 
