@@ -14,6 +14,7 @@ import type { StatCardData } from '../../types';
 interface StatsCardProps {
   data: StatCardData;
   index: number;
+  onClick?: () => void;
 }
 
 const ICONS = {
@@ -53,7 +54,7 @@ const ACCENT_MAP: Record<
   },
 };
 
-export const StatsCard: React.FC<StatsCardProps> = ({ data, index }) => {
+export const StatsCard: React.FC<StatsCardProps> = ({ data, index, onClick }) => {
   const Icon = ICONS[data.iconName];
   const accent = ACCENT_MAP[data.accentColor];
   const isPositive = data.change >= 0;
@@ -68,7 +69,22 @@ export const StatsCard: React.FC<StatsCardProps> = ({ data, index }) => {
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={{ y: -3 }}
-      className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow duration-200 hover:border-brand-blue/30 hover:shadow-md"
+      onClick={onClick}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      className={`group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow duration-200 hover:border-brand-blue/30 hover:shadow-md ${
+        onClick ? 'cursor-pointer focus:ring-2 focus:ring-brand-blue/30 focus:outline-none' : ''
+      }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
