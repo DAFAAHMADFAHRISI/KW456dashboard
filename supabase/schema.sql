@@ -191,19 +191,13 @@ create policy "profiles_admin_update"
   );
 
 -- Policy tabel team_uploads:
--- - admin: bisa SELECT, INSERT, UPDATE, DELETE semua data Tim 1, 2, 3, 4
--- - tim_1..tim_4: hanya bisa SELECT, INSERT, UPDATE, DELETE milik team_id sendiri
+-- - SELECT: semua pengunjung (Dashboard utama menampilkan gabungan 4 tim)
+-- - INSERT / UPDATE / DELETE: admin untuk semua tim, tim_1..tim_4 hanya untuk team_id sendiri
 drop policy if exists "team_uploads_select" on public.team_uploads;
 create policy "team_uploads_select"
   on public.team_uploads for select
-  to authenticated
-  using (
-    exists (
-      select 1 from public.profiles p
-      where p.id = (select auth.uid())
-        and (p.role = 'admin' or p.team_id = team_uploads.team_id)
-    )
-  );
+  to anon, authenticated
+  using (true);
 
 drop policy if exists "team_uploads_insert" on public.team_uploads;
 create policy "team_uploads_insert"
@@ -260,15 +254,8 @@ on conflict (id) do nothing;
 drop policy if exists "team_files_select" on storage.objects;
 create policy "team_files_select"
   on storage.objects for select
-  to authenticated
-  using (
-    bucket_id = 'team-files'
-    and exists (
-      select 1 from public.profiles p
-      where p.id = (select auth.uid())
-        and (p.role = 'admin' or p.team_id = (storage.foldername(name))[1])
-    )
-  );
+  to anon, authenticated
+  using (bucket_id = 'team-files');
 
 drop policy if exists "team_files_insert" on storage.objects;
 create policy "team_files_insert"
