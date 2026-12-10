@@ -3,9 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Calendar,
   CheckCircle2,
+  ExternalLink,
   FileCheck2,
+  Image as ImageIcon,
   Info,
   MapPin,
+  Paperclip,
   Users,
   X,
 } from 'lucide-react';
@@ -15,19 +18,29 @@ import { Badge, STATUS_BADGE_MAP } from '../ui/Badge';
 
 interface ActivityDetailModalProps {
   activity: ActivityRecord | null;
+  teams?: TeamProgressItem[];
   onClose: () => void;
 }
 
-function getInvolvedTeams(activity: ActivityRecord): TeamProgressItem[] {
-  return TEAM_PROGRESS.filter((team) => {
+function getInvolvedTeams(
+  activity: ActivityRecord,
+  teams: TeamProgressItem[]
+): TeamProgressItem[] {
+  return teams.filter((team) => {
     const escaped = team.teamNumber.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const pattern = new RegExp(`\\b${escaped}\\b`, 'i');
     return pattern.test(activity.user.name) || pattern.test(activity.category);
   });
 }
 
+function isImageAttachment(filePath?: string, fileUrl?: string): boolean {
+  const target = (filePath || fileUrl || '').split('?')[0].toLowerCase();
+  return /\.(png|jpe?g|webp|gif|svg|bmp)$/.test(target);
+}
+
 export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
   activity,
+  teams = TEAM_PROGRESS,
   onClose,
 }) => {
   useEffect(() => {
@@ -39,7 +52,7 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activity, onClose]);
 
-  const involvedTeams = activity ? getInvolvedTeams(activity) : [];
+  const involvedTeams = activity ? getInvolvedTeams(activity, teams) : [];
 
   return (
     <AnimatePresence>
@@ -193,6 +206,51 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
                   </div>
                 )}
               </div>
+
+              {/* Lampiran Gambar / File (Jika Ada) */}
+              {activity.fileUrl && (
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h5 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                      {isImageAttachment(activity.filePath, activity.fileUrl) ? (
+                        <ImageIcon className="h-3.5 w-3.5 text-brand-blue" />
+                      ) : (
+                        <Paperclip className="h-3.5 w-3.5 text-brand-blue" />
+                      )}
+                      <span>Lampiran</span>
+                    </h5>
+                    <a
+                      href={activity.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue hover:underline"
+                    >
+                      <span>Buka Penuh</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
+
+                  {isImageAttachment(activity.filePath, activity.fileUrl) ? (
+                    <div className="mt-2 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 p-2">
+                      <img
+                        src={activity.fileUrl}
+                        alt={activity.name}
+                        className="max-h-72 w-full rounded-lg object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <a
+                      href={activity.fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-2 rounded-xl border border-brand-blue/20 bg-brand-blue-50/70 px-3.5 py-2.5 text-xs font-semibold text-brand-blue transition-colors hover:bg-brand-blue-50"
+                    >
+                      <Paperclip className="h-4 w-4" />
+                      <span>Lihat / Unduh Lampiran</span>
+                    </a>
+                  )}
+                </div>
+              )}
 
               {/* Status Note */}
               {activity.notes && (

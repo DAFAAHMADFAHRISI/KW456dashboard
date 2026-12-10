@@ -2,18 +2,20 @@ import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Users, X } from 'lucide-react';
 import { TEAM_PROGRESS } from '../../data/mockData';
+import type { TeamProgressItem } from '../../types';
 
 interface ParticipantsModalProps {
   isOpen: boolean;
+  teams?: TeamProgressItem[];
   onClose: () => void;
 }
 
-const ALL_PARTICIPANTS: string[] = TEAM_PROGRESS.flatMap((team) => team.members);
-
 export const ParticipantsModal: React.FC<ParticipantsModalProps> = ({
   isOpen,
+  teams = TEAM_PROGRESS,
   onClose,
 }) => {
+  const allParticipants = teams.flatMap((team) => team.members);
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -58,7 +60,7 @@ export const ParticipantsModal: React.FC<ParticipantsModalProps> = ({
                     Daftar Peserta Magang
                   </h4>
                   <p className="text-xs text-slate-500">
-                    Total {ALL_PARTICIPANTS.length} peserta magang aktif
+                    Total {allParticipants.length} peserta magang aktif
                   </p>
                 </div>
               </div>
@@ -75,7 +77,7 @@ export const ParticipantsModal: React.FC<ParticipantsModalProps> = ({
             {/* Body: Flat list of all participants */}
             <div className="overflow-y-auto px-6 py-4">
               <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {ALL_PARTICIPANTS.map((name, idx) => (
+                {allParticipants.map((name, idx) => (
                   <li
                     key={name}
                     className="flex items-center gap-2.5 rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-xs font-medium text-slate-800"

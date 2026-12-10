@@ -6,10 +6,12 @@ import { SIDEBAR_NAV_ITEMS } from '../../data/mockData';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
+  pageTitle?: string;
 }
 
 export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   children,
+  pageTitle,
 }) => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -41,7 +43,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar
           onOpenMobileMenu={() => setMobileOpen(true)}
-          activeNavLabel={currentItem.label}
+          activeNavLabel={pageTitle ?? currentItem.label}
         />
 
         <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 sm:px-6 lg:px-8">

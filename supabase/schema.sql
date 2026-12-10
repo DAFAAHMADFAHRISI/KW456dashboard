@@ -128,11 +128,12 @@ alter table public.profiles enable row level security;
 alter table public.team_uploads enable row level security;
 
 -- Policy tabel teams:
--- Semua user login dapat melihat daftar tim; hanya admin yang dapat mengubah data tim
+-- Semua pengunjung (anon & authenticated) dapat melihat daftar tim; hanya admin yang dapat mengubah data tim
 drop policy if exists "teams_select_authenticated" on public.teams;
-create policy "teams_select_authenticated"
+drop policy if exists "teams_select_public" on public.teams;
+create policy "teams_select_public"
   on public.teams for select
-  to authenticated
+  to anon, authenticated
   using (true);
 
 drop policy if exists "teams_admin_manage" on public.teams;
@@ -153,18 +154,13 @@ create policy "teams_admin_manage"
   );
 
 -- Policy tabel profiles:
--- User melihat profilnya sendiri; admin dapat melihat & mengelola semua profil
+-- Setiap user hanya membaca baris profilnya sendiri (menghindari rekursi RLS)
 drop policy if exists "profiles_select_own_or_admin" on public.profiles;
-create policy "profiles_select_own_or_admin"
+drop policy if exists "profiles_select_own" on public.profiles;
+create policy "profiles_select_own"
   on public.profiles for select
   to authenticated
-  using (
-    (select auth.uid()) = id
-    or exists (
-      select 1 from public.profiles p
-      where p.id = (select auth.uid()) and p.role = 'admin'
-    )
-  );
+  using ((select auth.uid()) = id);
 
 drop policy if exists "profiles_admin_insert" on public.profiles;
 create policy "profiles_admin_insert"

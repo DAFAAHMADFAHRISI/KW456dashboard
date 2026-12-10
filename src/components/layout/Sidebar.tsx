@@ -1,10 +1,13 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
   ExternalLink,
   Hand,
   LayoutDashboard,
+  LogIn,
+  LogOut,
   MapPin,
   MonitorCheck,
   Network,
@@ -14,7 +17,17 @@ import {
   ScanLine,
   X,
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { SIDEBAR_NAV_ITEMS } from '../../data/mockData';
+import type { UserRole } from '../../types';
+
+const ROLE_LABELS: Record<UserRole, string> = {
+  admin: 'Admin',
+  tim_1: 'Tim 1',
+  tim_2: 'Tim 2',
+  tim_3: 'Tim 3',
+  tim_4: 'Tim 4',
+};
 
 interface SidebarProps {
   activeNav: string;
@@ -44,6 +57,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   mobileOpen,
   onCloseMobile,
 }) => {
+  const navigate = useNavigate();
+  const { user, profile, logout } = useAuth();
+  const roleLabel = profile?.role ? ROLE_LABELS[profile.role] : 'Akun';
+
   const renderSidebarContent = (isMobile: boolean) => {
     const isCollapsed = !isMobile && collapsed;
 
@@ -210,6 +227,65 @@ export const Sidebar: React.FC<SidebarProps> = ({
               );
             })}
           </nav>
+        </div>
+
+        {/* Bottom-Left Login / Account Section */}
+        <div className="shrink-0 border-t border-white/10 p-3">
+          {user ? (
+            <div
+              className={`flex items-center rounded-xl border border-brand-gold/30 bg-brand-blue-dark/80 p-2 ${
+                isCollapsed ? 'flex-col gap-2' : 'justify-between gap-2'
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  navigate('/input-data');
+                  if (isMobile) onCloseMobile();
+                }}
+                title="Buka halaman input data tim"
+                className={`flex min-w-0 items-center gap-2 text-left transition-opacity hover:opacity-90 ${
+                  isCollapsed ? 'justify-center' : 'flex-1'
+                }`}
+              >
+                <span className="shrink-0 rounded-md bg-brand-gold px-2 py-0.5 text-[10px] font-bold text-brand-blue uppercase">
+                  {roleLabel}
+                </span>
+                {!isCollapsed && (
+                  <span className="truncate text-xs font-medium text-white">
+                    {profile?.full_name ?? user.email}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  void logout();
+                  if (isMobile) onCloseMobile();
+                  navigate('/');
+                }}
+                title="Keluar akun"
+                aria-label="Keluar akun"
+                className="shrink-0 rounded-lg p-1.5 text-brand-gold transition-colors hover:bg-white/10"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                navigate('/login');
+                if (isMobile) onCloseMobile();
+              }}
+              title={isCollapsed ? 'Login' : 'Masuk akun Tim atau Admin'}
+              aria-label="Masuk akun"
+              className={`flex w-full items-center justify-center gap-2 rounded-xl border border-brand-gold/60 bg-brand-gold px-3 py-2.5 text-xs font-bold text-brand-blue shadow-xs transition-colors hover:bg-brand-gold-dark`}
+            >
+              <LogIn className="h-4 w-4 shrink-0" />
+              {!isCollapsed && <span>Login</span>}
+            </button>
+          )}
         </div>
       </div>
     );
