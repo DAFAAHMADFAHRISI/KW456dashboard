@@ -121,3 +121,28 @@ export interface TeamProgressItem {
   status: 'On Track' | 'At Risk' | 'Completed' | 'Belum Ada Info';
   accentColor: 'indigo' | 'sky' | 'emerald' | 'amber' | 'violet';
 }
+
+export type UserRole = 'admin' | 'tim_1' | 'tim_2' | 'tim_3' | 'tim_4';
+
+export interface SupabaseProfile {
+  id: string;
+  full_name: string;
+  role: UserRole;
+  team_id: string | null;
+  created_at: string;
+}
+
+export interface TeamUploadRecord {
+  id: string;
+  team_id: string;
+  uploaded_by: string;
+  title: string;
+  description: string | null;
+  category: string | null;
+  period_date: string | null;
+  file_path: string | null;
+  file_url: string | null;
+  status: ActivityStatus;
+  created_at: string;
+  updated_at: string;
+}
