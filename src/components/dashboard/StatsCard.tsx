@@ -2,13 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
-  ArrowDownRight,
-  ArrowUpRight,
   Briefcase,
   Users,
   Wallet,
 } from 'lucide-react';
-import { Area, AreaChart, ResponsiveContainer } from 'recharts';
 import type { StatCardData } from '../../types';
 
 interface StatsCardProps {
@@ -57,7 +54,6 @@ const ACCENT_MAP: Record<
 export const StatsCard: React.FC<StatsCardProps> = ({ data, index, onClick }) => {
   const Icon = ICONS[data.iconName];
   const accent = ACCENT_MAP[data.accentColor];
-  const isPositive = data.change >= 0;
 
   return (
     <motion.div
@@ -103,42 +99,8 @@ export const StatsCard: React.FC<StatsCardProps> = ({ data, index, onClick }) =>
         </div>
       </div>
 
-      <div className="mt-4 flex items-end justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span
-            className={`inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-semibold ${
-              isPositive
-                ? 'bg-brand-gold-50 text-brand-blue ring-1 ring-inset ring-brand-gold/40'
-                : 'bg-rose-50 text-rose-700'
-            }`}
-          >
-            {isPositive ? (
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            ) : (
-              <ArrowDownRight className="h-3.5 w-3.5" />
-            )}
-            {isPositive ? `+${data.change}%` : `${data.change}%`}
-          </span>
-          <span className="text-xs text-slate-500">{data.changeLabel}</span>
-        </div>
-
-        {/* Mini Sparkline */}
-        <div className="h-9 w-20 shrink-0">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data.sparkline} margin={{ top: 2, right: 2, bottom: 2, left: 2 }}>
-              <Area
-                type="monotone"
-                dataKey="value"
-                stroke={accent.stroke}
-                strokeWidth={2}
-                fill={accent.fill}
-                fillOpacity={0.6}
-                isAnimationActive={true}
-                animationDuration={700}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <span className="text-xs text-slate-500">{data.changeLabel}</span>
       </div>
     </motion.div>
   );

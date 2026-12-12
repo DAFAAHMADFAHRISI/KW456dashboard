@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Clock } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -67,10 +66,6 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
-              <Clock className="h-3.5 w-3.5 text-slate-500" />
-              Per 2 Minggu
-            </span>
             <span className="rounded-lg bg-brand-blue-50 px-2.5 py-1 text-xs font-semibold text-brand-blue">
               {teams.length} Tim Utama
             </span>
@@ -145,7 +140,7 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
           </p>
         </div>
 
-        <div className="relative my-2 h-52 w-full">
+        <div className="relative my-2 h-60 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -154,11 +149,35 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
                 nameKey="name"
                 cx="50%"
                 cy="50%"
-                innerRadius={54}
-                outerRadius={78}
+                innerRadius={44}
+                outerRadius={66}
                 paddingAngle={4}
                 cornerRadius={6}
                 animationDuration={700}
+                labelLine={true}
+                label={({ cx, cy, midAngle, outerRadius, index, value }) => {
+                  if (!value) return null;
+                  const shortName = pieData[index ?? 0]?.shortName ?? '';
+                  const radian = Math.PI / 180;
+                  const radius = Number(outerRadius) + 16;
+                  const x =
+                    Number(cx) + radius * Math.cos(-(midAngle ?? 0) * radian);
+                  const y =
+                    Number(cy) + radius * Math.sin(-(midAngle ?? 0) * radian);
+                  return (
+                    <text
+                      x={x}
+                      y={y}
+                      fill="#0f172a"
+                      textAnchor={x > Number(cx) ? 'start' : 'end'}
+                      dominantBaseline="central"
+                      fontSize={11}
+                      fontWeight={700}
+                    >
+                      {`${shortName}: ${value}`}
+                    </text>
+                  );
+                }}
               >
                 {pieData.map((entry) => (
                   <Cell key={entry.shortName} fill={entry.color} stroke="none" />

@@ -326,11 +326,10 @@ export const TeamInputPage: React.FC = () => {
         {/* Alert Feedback */}
         {feedback && (
           <div
-            className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${
-              feedback.type === 'success'
+            className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${feedback.type === 'success'
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                 : 'border-rose-200 bg-rose-50 text-rose-700'
-            }`}
+              }`}
           >
             {feedback.type === 'success' ? (
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />

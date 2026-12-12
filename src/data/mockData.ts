@@ -53,6 +53,14 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
       'Aplikasi pengelolaan dan pencarian arsip digital dokumen pertanahan Kantor Pertanahan (ATR/BPN) Sampang.',
   },
   {
+    id: 'peminjaman',
+    label: 'Peminjaman',
+    href: 'https://peminjamanbatch3.netlify.app/',
+    external: true,
+    description:
+      'Aplikasi peminjaman dokumen pertanahan: Surat Ukur (SU), Buku Tanah (BT), Gambar Ukur (GU), dan Peta Bidang Tanah (PBT).',
+  },
+  {
     id: 'dokumentasi-magang',
     label: 'Dokumentasi Magang',
     href: 'https://maganghubbpnsampangbatch3.netlify.app/',
@@ -87,9 +95,9 @@ export const DASHBOARD_LAYOUT_NOTES: { title: string; description: string }[] = 
       'Visualisasi grafik perbandingan target dan hasil pengumpulan tugas dari seluruh tim.',
   },
   {
-    title: 'Aktivitas & Tugas Terbaru',
+    title: 'Tugas Berjalan & Aktivitas',
     description:
-      'Tabel riwayat aktivitas operasional lengkap dengan filter status, pencarian lokal, dan detail tiap aktivitas.',
+      'Klik kartu Tugas Berjalan untuk membuka popup daftar seluruh tugas dari Supabase lengkap dengan pencarian, filter tim, filter status, dan detail aktivitas.',
   },
 ];
 
