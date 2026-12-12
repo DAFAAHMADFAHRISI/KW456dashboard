@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { ActivityDetailModal } from '../components/dashboard/ActivityDetailModal';
 import { ParticipantsModal } from '../components/dashboard/ParticipantsModal';
-import { RecentActivities } from '../components/dashboard/RecentActivities';
 import { StatsCard } from '../components/dashboard/StatsCard';
+import { TasksModal } from '../components/dashboard/TasksModal';
 import { TeamProgress } from '../components/dashboard/TeamProgress';
 import { TeamStatsChart } from '../components/dashboard/TeamStatsChart';
 import { DashboardSkeleton } from '../components/ui/Skeleton';
@@ -25,6 +25,7 @@ export const Dashboard: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [selectedActivity, setSelectedActivity] = useState<ActivityRecord | null>(null);
   const [isParticipantsOpen, setIsParticipantsOpen] = useState(false);
+  const [isTasksModalOpen, setIsTasksModalOpen] = useState(false);
 
   const [baseTeams, setBaseTeams] = useState<TeamProgressItem[]>(TEAM_PROGRESS);
   const [uploads, setUploads] = useState<TeamUploadRecord[]>([]);
@@ -144,7 +145,7 @@ export const Dashboard: React.FC = () => {
         return {
           ...card,
           value: String(uploads.length),
-          changeLabel: 'data tersimpan di Supabase',
+          changeLabel: '',
         };
       }
       return card;
@@ -183,7 +184,9 @@ export const Dashboard: React.FC = () => {
                     onClick={
                       card.id === 'stat-users'
                         ? () => setIsParticipantsOpen(true)
-                        : undefined
+                        : card.id === 'stat-projects'
+                          ? () => setIsTasksModalOpen(true)
+                          : undefined
                     }
                   />
                 ))}
@@ -195,16 +198,18 @@ export const Dashboard: React.FC = () => {
 
             {/* Statistik Capaian & Pengumpulan Tim */}
             <TeamStatsChart teams={teamsWithProgress} />
-
-            {/* Aktivitas & Tugas Terbaru (dari Supabase) */}
-            <RecentActivities
-              activities={activities}
-              teams={teamsWithProgress}
-              onInspectActivity={setSelectedActivity}
-            />
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Modal Daftar Semua Tugas Berjalan */}
+      <TasksModal
+        isOpen={isTasksModalOpen}
+        activities={activities}
+        teams={teamsWithProgress}
+        onClose={() => setIsTasksModalOpen(false)}
+        onInspectActivity={setSelectedActivity}
+      />
 
       {/* Modal Detail Aktivitas */}
       <ActivityDetailModal

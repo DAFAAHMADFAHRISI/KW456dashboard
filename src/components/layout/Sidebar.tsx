@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Archive,
   BookOpen,
+  ClipboardList,
   ExternalLink,
   Hand,
   LayoutDashboard,
@@ -49,6 +50,7 @@ const NAV_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   'dokumentasi-magang': BookOpen,
   'animasi-tangan': Hand,
   'arsip-digital': Archive,
+  peminjaman: ClipboardList,
 };
 
 export const Sidebar: React.FC<SidebarProps> = ({
