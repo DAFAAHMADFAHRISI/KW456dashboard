@@ -24,6 +24,14 @@ const TEAM_COLORS = [
   'rgb(0, 42, 84)',
 ];
 
+const TEAM_LABEL_COLORS = [
+  '#ffffff',
+  '#0f172a',
+  '#ffffff',
+  '#0f172a',
+  '#ffffff',
+];
+
 interface TeamStatsChartProps {
   teams?: TeamProgressItem[];
 }
@@ -41,8 +49,10 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
   const pieData = teams.map((team, idx) => ({
     name: `${team.teamNumber} (${team.name})`,
     shortName: team.teamNumber,
+    teamIndexLabel: team.teamNumber.replace(/\D/g, '') || String(idx + 1),
     value: team.uploadedCount,
     color: TEAM_COLORS[idx % TEAM_COLORS.length],
+    labelColor: TEAM_LABEL_COLORS[idx % TEAM_LABEL_COLORS.length],
   }));
 
   const totalUploaded = teams.reduce((sum, t) => sum + t.uploadedCount, 0);
@@ -149,17 +159,26 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
                 nameKey="name"
                 cx="50%"
                 cy="50%"
-                innerRadius={44}
-                outerRadius={66}
+                innerRadius={46}
+                outerRadius={76}
                 paddingAngle={4}
                 cornerRadius={6}
                 animationDuration={700}
-                labelLine={true}
-                label={({ cx, cy, midAngle, outerRadius, index, value }) => {
+                labelLine={false}
+                label={({
+                  cx,
+                  cy,
+                  midAngle,
+                  innerRadius,
+                  outerRadius,
+                  index,
+                  value,
+                }) => {
                   if (!value) return null;
-                  const shortName = pieData[index ?? 0]?.shortName ?? '';
+                  const item = pieData[index ?? 0];
+                  if (!item) return null;
                   const radian = Math.PI / 180;
-                  const radius = Number(outerRadius) + 16;
+                  const radius = (Number(innerRadius) + Number(outerRadius)) / 2;
                   const x =
                     Number(cx) + radius * Math.cos(-(midAngle ?? 0) * radian);
                   const y =
@@ -168,13 +187,14 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
                     <text
                       x={x}
                       y={y}
-                      fill="#0f172a"
-                      textAnchor={x > Number(cx) ? 'start' : 'end'}
+                      fill={item.labelColor}
+                      textAnchor="middle"
                       dominantBaseline="central"
-                      fontSize={11}
+                      fontSize={12}
                       fontWeight={700}
+                      pointerEvents="none"
                     >
-                      {`${shortName}: ${value}`}
+                      {item.teamIndexLabel}
                     </text>
                   );
                 }}
