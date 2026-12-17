@@ -61,7 +61,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-slate-50 px-4 py-6 sm:py-10">
       <div className="mb-4 w-full max-w-md">
         <button
           type="button"
@@ -80,16 +80,16 @@ export const LoginPage: React.FC = () => {
         className="w-full max-w-md overflow-hidden rounded-2xl border border-brand-blue/20 bg-white shadow-xl"
       >
         {/* Header Biru Tua (#003C77) & Kuning Emas (#FFC217) */}
-        <div className="bg-brand-blue px-6 py-6 text-white">
+        <div className="bg-brand-blue px-5 py-5 text-white sm:px-6 sm:py-6">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gold text-brand-blue shadow-sm">
-              <ShieldCheck className="h-6 w-6" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold text-brand-blue shadow-sm sm:h-11 sm:w-11">
+              <ShieldCheck className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
-            <div>
+            <div className="min-w-0">
               <span className="inline-block rounded-full bg-brand-gold/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-brand-gold uppercase">
                 KW 456 • ATR/BPN Sampang
               </span>
-              <h1 className="font-display mt-1 text-lg font-bold text-white">
+              <h1 className="font-display mt-1 text-base font-bold text-white sm:text-lg">
                 Login Input Data Tim
               </h1>
             </div>
@@ -100,7 +100,7 @@ export const LoginPage: React.FC = () => {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4 px-6 py-6">
+        <form onSubmit={handleSubmit} className="space-y-4 px-5 py-5 sm:px-6 sm:py-6">
           {errorMsg && (
             <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />

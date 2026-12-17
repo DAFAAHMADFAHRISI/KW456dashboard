@@ -78,7 +78,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({ data, index, onClick }) =>
       }
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
-      className={`group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition-shadow duration-200 hover:border-brand-blue/30 hover:shadow-md ${
+      className={`group rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition-shadow duration-200 hover:border-brand-blue/30 hover:shadow-md sm:p-5 ${
         onClick ? 'cursor-pointer focus:ring-2 focus:ring-brand-blue/30 focus:outline-none' : ''
       }`}
     >

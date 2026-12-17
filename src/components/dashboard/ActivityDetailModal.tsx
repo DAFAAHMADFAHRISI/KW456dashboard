@@ -57,7 +57,7 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
   return (
     <AnimatePresence>
       {activity && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -73,10 +73,10 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="activity-detail-title"
-            className="relative z-10 flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            className="relative z-10 flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:max-h-[88vh]"
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-5">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant={STATUS_BADGE_MAP[activity.status]} dot>
@@ -107,7 +107,7 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
             </div>
 
             {/* Scrollable Body */}
-            <div className="space-y-5 overflow-y-auto px-6 py-5">
+            <div className="space-y-5 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
               {/* Metadata Grid */}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3">
@@ -262,14 +262,15 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/60 px-6 py-3.5">
+            <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:px-6 sm:py-3.5">
               <p className="text-[11px] text-slate-500">
-                Tekan Esc atau klik di luar jendela untuk menutup
+                <span className="hidden sm:inline">Tekan Esc atau klik di luar jendela untuk menutup</span>
+                <span className="sm:hidden">Ketuk di luar jendela untuk menutup</span>
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-blue-light"
+                className="shrink-0 rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-blue-light"
               >
                 Tutup
               </button>
