@@ -30,7 +30,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-dvh w-full overflow-x-clip bg-slate-50 text-slate-900">
       <Sidebar
         activeNav={currentItem.id}
         onSelectNav={handleSelectNav}
@@ -46,7 +46,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           activeNavLabel={pageTitle ?? currentItem.label}
         />
 
-        <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-[1480px] flex-1 px-3.5 py-4 sm:px-6 sm:py-6 lg:px-8">
           {children}
         </main>
       </div>

@@ -83,7 +83,7 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
       className="rounded-2xl border border-slate-200/80 bg-white shadow-xs"
     >
       {/* Header & Controls */}
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:p-6">
+      <div className="flex flex-col justify-between gap-3.5 border-b border-slate-100 p-4 sm:gap-4 sm:p-6 lg:flex-row lg:items-center">
         <div>
           <h3 className="font-display text-base font-bold text-slate-900">
             Aktivitas Terbaru
@@ -93,60 +93,116 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
           {/* Search Input */}
-          <div className="relative flex-1 sm:flex-initial">
+          <div className="relative w-full sm:w-48">
             <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari aktivitas..."
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/80 pr-3 pl-8 text-xs text-slate-700 placeholder:text-slate-400 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 focus:outline-none sm:w-48"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/80 pr-3 pl-8 text-xs text-slate-700 placeholder:text-slate-400 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
             />
           </div>
 
-          {/* Team Filter */}
-          <div className="relative">
-            <Users className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-            <select
-              value={teamFilter}
-              onChange={(e) => setTeamFilter(e.target.value)}
-              aria-label="Filter tim aktivitas"
-              className="h-9 appearance-none rounded-xl border border-slate-200 bg-slate-50/80 pr-8 pl-8 text-xs font-medium text-slate-700 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
-            >
-              <option value="Semua">Semua Tim</option>
-              {teamOptions.map((team) => (
-                <option key={team} value={team}>
-                  {team}
-                </option>
-              ))}
-            </select>
-          </div>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-2.5">
+            {/* Team Filter */}
+            <div className="relative">
+              <Users className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <select
+                value={teamFilter}
+                onChange={(e) => setTeamFilter(e.target.value)}
+                aria-label="Filter tim aktivitas"
+                className="h-9 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/80 pr-7 pl-8 text-xs font-medium text-slate-700 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 focus:outline-none sm:w-auto"
+              >
+                <option value="Semua">Semua Tim</option>
+                {teamOptions.map((team) => (
+                  <option key={team} value={team}>
+                    {team}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          {/* Status Filter */}
-          <div className="relative">
-            <Filter className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-            <select
-              value={statusFilter}
-              onChange={(e) =>
-                setStatusFilter(e.target.value as 'Semua' | ActivityStatus)
-              }
-              aria-label="Filter status aktivitas"
-              className="h-9 appearance-none rounded-xl border border-slate-200 bg-slate-50/80 pr-8 pl-8 text-xs font-medium text-slate-700 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 focus:outline-none"
-            >
-              {STATUS_OPTIONS.map((status) => (
-                <option key={status} value={status}>
-                  {status === 'Semua' ? 'Semua Status' : status}
-                </option>
-              ))}
-            </select>
+            {/* Status Filter */}
+            <div className="relative">
+              <Filter className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <select
+                value={statusFilter}
+                onChange={(e) =>
+                  setStatusFilter(e.target.value as 'Semua' | ActivityStatus)
+                }
+                aria-label="Filter status aktivitas"
+                className="h-9 w-full appearance-none rounded-xl border border-slate-200 bg-slate-50/80 pr-7 pl-8 text-xs font-medium text-slate-700 focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/15 focus:outline-none sm:w-auto"
+              >
+                {STATUS_OPTIONS.map((status) => (
+                  <option key={status} value={status}>
+                    {status === 'Semua' ? 'Semua Status' : status}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Responsive Table */}
-      <div className="overflow-x-auto">
+      {/* Mobile Card List (< 768px) */}
+      <div className="divide-y divide-slate-100 md:hidden">
+        {paginatedRows.length > 0 ? (
+          paginatedRows.map((item, idx) => {
+            const rowNumber = (currentPage - 1) * PAGE_SIZE + idx + 1;
+            return (
+              <div key={item.id} className="space-y-2.5 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                      #{String(rowNumber).padStart(2, '0')}
+                    </span>
+                    <Badge variant={STATUS_BADGE_MAP[item.status]} dot>
+                      {item.status}
+                    </Badge>
+                  </div>
+                  <span className="text-[11px] text-slate-500">{item.date}</span>
+                </div>
+
+                <div>
+                  <p className="text-xs leading-snug font-semibold text-slate-900">
+                    {item.name}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-slate-500">{item.category}</p>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-0.5">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-blue-50 text-[10px] font-bold text-brand-blue">
+                      {item.user.initials}
+                    </div>
+                    <span className="truncate text-[11px] font-medium text-slate-700">
+                      {item.user.name} • {item.user.role}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onInspectActivity(item)}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:border-brand-blue/30 hover:bg-brand-blue-50 hover:text-brand-blue"
+                  >
+                    <Eye className="h-3 w-3" />
+                    Detail
+                  </button>
+                </div>
+              </div>
+            );
+          })
+        ) : (
+          <div className="px-4 py-8 text-center text-xs text-slate-500">
+            Tidak ada aktivitas yang cocok dengan filter atau kata kunci pencarian.
+          </div>
+        )}
+      </div>
+
+      {/* Responsive Desktop/Tablet Table (>= 768px) */}
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[680px] text-left text-sm">
           <thead>
             <tr className="border-b border-slate-100 bg-slate-50/70 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
@@ -225,7 +281,7 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-5 py-3.5 sm:flex-row sm:px-6">
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-4 py-3.5 sm:flex-row sm:px-6">
         <p className="text-xs text-slate-500">
           Menampilkan{' '}
           <span className="font-semibold text-slate-800">
@@ -244,7 +300,7 @@ export const RecentActivities: React.FC<RecentActivitiesProps> = ({
           aktivitas
         </p>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
           <button
             type="button"
             disabled={currentPage <= 1}

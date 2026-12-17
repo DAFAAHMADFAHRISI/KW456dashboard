@@ -72,9 +72,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex h-full flex-col bg-brand-blue text-blue-100/90 select-none">
         {/* Brand Header */}
         <div
-          className={`flex h-16 shrink-0 items-center border-b border-white/15 px-4 ${
-            isCollapsed ? 'justify-center' : 'justify-between'
-          }`}
+          className={`flex h-14 shrink-0 items-center border-b border-white/15 px-4 sm:h-16 ${isCollapsed ? 'justify-center' : 'justify-between'
+            }`}
         >
           <div className="flex items-center gap-3 overflow-hidden">
             <img
@@ -90,11 +89,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 transition={{ duration: 0.18 }}
                 className="min-w-0"
               >
-                <div className="font-display text-base font-bold tracking-tight text-white">
-                  KW 456
+                <div className="truncate font-display text-base leading-tight font-bold tracking-tight text-white">
+                  Maganghub 3 A
                 </div>
-                <div className="text-[11px] font-semibold text-brand-gold">
-                  Enterprise Suite
+                <div className="truncate text-[11px] font-semibold text-brand-gold">
+                  KANTAH SAMPANG
                 </div>
               </motion.div>
             )}
@@ -163,14 +162,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       if (isMobile) onCloseMobile();
                     }}
                     title={isCollapsed ? item.label : undefined}
-                    className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-brand-gold ${
-                      isCollapsed ? 'justify-center' : 'justify-between'
-                    }`}
+                    className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-brand-gold ${isCollapsed ? 'justify-center' : 'justify-between'
+                      }`}
                   >
-                    <span className="relative z-10 flex items-center gap-3 text-left">
+                    <span className="relative z-10 flex min-w-0 items-center gap-3 text-left">
                       <Icon className="h-[18px] w-[18px] shrink-0 text-white/70 transition-transform duration-150 group-hover:scale-105 group-hover:text-brand-gold" />
                       {!isCollapsed && (
-                        <span className="leading-snug">{item.label}</span>
+                        <span className="truncate leading-snug">{item.label}</span>
                       )}
                     </span>
                     {!isCollapsed && (
@@ -189,13 +187,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     if (isMobile) onCloseMobile();
                   }}
                   title={isCollapsed ? item.label : undefined}
-                  className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                    isCollapsed ? 'justify-center' : 'justify-between'
-                  } ${
-                    isActive
+                  className={`group relative flex w-full items-center rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${isCollapsed ? 'justify-center' : 'justify-between'
+                    } ${isActive
                       ? 'text-brand-blue'
                       : 'text-white/80 hover:bg-white/10 hover:text-brand-gold'
-                  }`}
+                    }`}
                 >
                   {isActive && (
                     <motion.div
@@ -205,24 +201,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     />
                   )}
 
-                  <span className="relative z-10 flex items-center gap-3 text-left">
+                  <span className="relative z-10 flex min-w-0 items-center gap-3 text-left">
                     <Icon
-                      className={`h-[18px] w-[18px] shrink-0 transition-transform duration-150 group-hover:scale-105 ${
-                        isActive ? 'text-brand-blue' : 'text-white/70 group-hover:text-brand-gold'
-                      }`}
+                      className={`h-[18px] w-[18px] shrink-0 transition-transform duration-150 group-hover:scale-105 ${isActive ? 'text-brand-blue' : 'text-white/70 group-hover:text-brand-gold'
+                        }`}
                     />
                     {!isCollapsed && (
-                      <span className="leading-snug">{item.label}</span>
+                      <span className="truncate leading-snug">{item.label}</span>
                     )}
                   </span>
 
                   {!isCollapsed && item.badge && (
                     <span
-                      className={`relative z-10 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                        isActive
-                          ? 'bg-brand-blue text-brand-gold'
-                          : 'bg-white/15 text-white'
-                      }`}
+                      className={`relative z-10 rounded-full px-2 py-0.5 text-[11px] font-semibold ${isActive
+                        ? 'bg-brand-blue text-brand-gold'
+                        : 'bg-white/15 text-white'
+                        }`}
                     >
                       {item.badge}
                     </span>
@@ -237,9 +231,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="shrink-0 border-t border-white/10 p-3">
           {user ? (
             <div
-              className={`flex items-center rounded-xl border border-brand-gold/30 bg-brand-blue-dark/80 p-2 ${
-                isCollapsed ? 'flex-col gap-2' : 'justify-between gap-2'
-              }`}
+              className={`flex items-center rounded-xl border border-brand-gold/30 bg-brand-blue-dark/80 p-2 ${isCollapsed ? 'flex-col gap-2' : 'justify-between gap-2'
+                }`}
             >
               <button
                 type="button"
@@ -248,9 +241,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   if (isMobile) onCloseMobile();
                 }}
                 title="Buka halaman input data tim"
-                className={`flex min-w-0 items-center gap-2 text-left transition-opacity hover:opacity-90 ${
-                  isCollapsed ? 'justify-center' : 'flex-1'
-                }`}
+                className={`flex min-w-0 items-center gap-2 text-left transition-opacity hover:opacity-90 ${isCollapsed ? 'justify-center' : 'flex-1'
+                  }`}
               >
                 <span className="shrink-0 rounded-md bg-brand-gold px-2 py-0.5 text-[10px] font-bold text-brand-blue uppercase">
                   {roleLabel}
@@ -302,7 +294,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         initial={false}
         animate={{ width: collapsed ? 80 : 260 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden h-screen shrink-0 border-r border-brand-blue-dark lg:sticky lg:top-0 lg:block"
+        className="hidden h-dvh shrink-0 border-r border-brand-blue-dark lg:sticky lg:top-0 lg:block"
       >
         {renderSidebarContent(false)}
       </motion.aside>
@@ -324,7 +316,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: 'spring', stiffness: 360, damping: 34 }}
-              className="relative z-10 h-full w-72 max-w-[85vw] shadow-2xl"
+              className="relative z-10 h-dvh w-72 max-w-[85vw] shadow-2xl"
             >
               {renderSidebarContent(true)}
             </motion.aside>
