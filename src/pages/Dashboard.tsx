@@ -119,10 +119,17 @@ export const Dashboard: React.FC = () => {
           }),
         status: item.status,
         description: item.description ?? undefined,
-        deliverable: item.file_url ? 'Dokumen / Lampiran Terupload' : undefined,
-        notes: item.file_url ? 'File tersimpan di Supabase Storage' : undefined,
+        deliverable:
+          (item.attachments && item.attachments.length > 0) || item.file_url
+            ? 'Dokumen / Lampiran Terupload'
+            : undefined,
+        notes:
+          (item.attachments && item.attachments.length > 0) || item.file_url
+            ? 'File tersimpan di Supabase Storage'
+            : undefined,
         fileUrl: item.file_url ?? undefined,
         filePath: item.file_path ?? undefined,
+        attachments: item.attachments,
       };
     });
   }, [uploads, baseTeams]);

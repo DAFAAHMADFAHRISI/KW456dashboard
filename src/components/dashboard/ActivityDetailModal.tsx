@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ExternalLink,
   FileCheck2,
+  Film,
   Image as ImageIcon,
   Info,
   MapPin,
@@ -13,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { TEAM_PROGRESS } from '../../data/mockData';
-import type { ActivityRecord, TeamProgressItem } from '../../types';
+import type { ActivityRecord, AttachmentItem, TeamProgressItem } from '../../types';
 import { Badge, STATUS_BADGE_MAP } from '../ui/Badge';
 
 interface ActivityDetailModalProps {
@@ -38,6 +39,21 @@ function isImageAttachment(filePath?: string, fileUrl?: string): boolean {
   return /\.(png|jpe?g|webp|gif|svg|bmp)$/.test(target);
 }
 
+function isVideoAttachment(filePath?: string, fileUrl?: string): boolean {
+  const target = (filePath || fileUrl || '').split('?')[0].toLowerCase();
+  return /\.(mp4|webm|mov|m4v|ogg)$/.test(target);
+}
+
+function getAttachmentList(activity: ActivityRecord): AttachmentItem[] {
+  if (activity.attachments && activity.attachments.length > 0) {
+    return activity.attachments;
+  }
+  if (activity.fileUrl) {
+    return [{ path: activity.filePath ?? activity.fileUrl, url: activity.fileUrl }];
+  }
+  return [];
+}
+
 export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
   activity,
   teams = TEAM_PROGRESS,
@@ -53,6 +69,7 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
   }, [activity, onClose]);
 
   const involvedTeams = activity ? getInvolvedTeams(activity, teams) : [];
+  const attachments = activity ? getAttachmentList(activity) : [];
 
   return (
     <AnimatePresence>
@@ -207,48 +224,101 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
                 )}
               </div>
 
-              {/* Lampiran Gambar / File (Jika Ada) */}
-              {activity.fileUrl && (
+              {/* Lampiran Gambar / Video / File (Jika Ada) */}
+              {attachments.length > 0 && (
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <h5 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                      {isImageAttachment(activity.filePath, activity.fileUrl) ? (
-                        <ImageIcon className="h-3.5 w-3.5 text-brand-blue" />
-                      ) : (
-                        <Paperclip className="h-3.5 w-3.5 text-brand-blue" />
-                      )}
-                      <span>Lampiran</span>
+                      <ImageIcon className="h-3.5 w-3.5 text-brand-blue" />
+                      <span>Lampiran ({attachments.length})</span>
                     </h5>
-                    <a
-                      href={activity.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-blue hover:underline"
-                    >
-                      <span>Buka Penuh</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
                   </div>
 
-                  {isImageAttachment(activity.filePath, activity.fileUrl) ? (
-                    <div className="mt-2 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 p-2">
-                      <img
-                        src={activity.fileUrl}
-                        alt={activity.name}
-                        className="max-h-72 w-full rounded-lg object-contain"
-                      />
-                    </div>
-                  ) : (
-                    <a
-                      href={activity.fileUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex items-center gap-2 rounded-xl border border-brand-blue/20 bg-brand-blue-50/70 px-3.5 py-2.5 text-xs font-semibold text-brand-blue transition-colors hover:bg-brand-blue-50"
-                    >
-                      <Paperclip className="h-4 w-4" />
-                      <span>Lihat / Unduh Lampiran</span>
-                    </a>
-                  )}
+                  <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {attachments.map((att, idx) => {
+                      const isImg = isImageAttachment(att.path, att.url);
+                      const isVid = isVideoAttachment(att.path, att.url);
+                      const fileName =
+                        att.path.split('/').pop()?.replace(/^\d+-\d+-|^\d+-/, '') ??
+                        `Lampiran ${idx + 1}`;
+
+                      if (isImg) {
+                        return (
+                          <div
+                            key={att.path}
+                            className="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 p-2"
+                          >
+                            <img
+                              src={att.url}
+                              alt={fileName}
+                              className="h-52 w-full rounded-lg object-contain bg-white"
+                            />
+                            <div className="mt-2 flex items-center justify-between gap-2 px-1">
+                              <span className="truncate text-[11px] font-medium text-slate-600">
+                                {fileName}
+                              </span>
+                              <a
+                                href={att.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand-blue hover:underline"
+                              >
+                                <span>Buka</span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      if (isVid) {
+                        return (
+                          <div
+                            key={att.path}
+                            className="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 p-2 sm:col-span-2"
+                          >
+                            <video
+                              src={att.url}
+                              controls
+                              preload="metadata"
+                              className="max-h-72 w-full rounded-lg bg-black"
+                            />
+                            <div className="mt-2 flex items-center justify-between gap-2 px-1">
+                              <span className="inline-flex items-center gap-1 truncate text-[11px] font-medium text-slate-600">
+                                <Film className="h-3.5 w-3.5 shrink-0 text-brand-blue" />
+                                <span className="truncate">{fileName}</span>
+                              </span>
+                              <a
+                                href={att.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-brand-blue hover:underline"
+                              >
+                                <span>Buka Penuh</span>
+                                <ExternalLink className="h-3 w-3" />
+                              </a>
+                            </div>
+                          </div>
+                        );
+                      }
+
+                      return (
+                        <a
+                          key={att.path}
+                          href={att.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-brand-blue/20 bg-brand-blue-50/70 px-3.5 py-2.5 text-xs font-semibold text-brand-blue transition-colors hover:bg-brand-blue-50"
+                        >
+                          <span className="inline-flex min-w-0 items-center gap-2">
+                            <Paperclip className="h-4 w-4 shrink-0" />
+                            <span className="truncate">{fileName}</span>
+                          </span>
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
 

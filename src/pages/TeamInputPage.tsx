@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -6,9 +6,12 @@ import {
   ArrowLeft,
   CheckCircle2,
   FileText,
+  Film,
+  Image as ImageIcon,
   Loader2,
   Paperclip,
   Pencil,
+  Plus,
   PlusCircle,
   Trash2,
   UploadCloud,
@@ -25,7 +28,7 @@ import {
   updateTeamUpload,
   updateTeamUploadStatus,
 } from '../lib/supabase';
-import type { ActivityStatus, TeamUploadRecord } from '../types';
+import type { ActivityStatus, AttachmentItem, TeamUploadRecord } from '../types';
 
 const STATUS_OPTIONS: ActivityStatus[] = [
   'Proses',
@@ -97,6 +100,7 @@ export const TeamInputPage: React.FC = () => {
   const isAdmin = profile?.role === 'admin';
   const defaultTeamId = profile?.team_id ?? '';
 
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [selectedTeamId, setSelectedTeamId] = useState<string>(defaultTeamId);
   const [title, setTitle] = useState('');
@@ -104,7 +108,8 @@ export const TeamInputPage: React.FC = () => {
   const [periodDate, setPeriodDate] = useState(getInitialDate);
   const [status, setStatus] = useState<ActivityStatus>('Proses');
   const [description, setDescription] = useState('');
-  const [file, setFile] = useState<File | undefined>(undefined);
+  const [files, setFiles] = useState<File[]>([]);
+  const [existingAttachments, setExistingAttachments] = useState<AttachmentItem[]>([]);
 
   const [uploads, setUploads] = useState<TeamUploadRecord[]>([]);
   const [fetching, setFetching] = useState(true);
@@ -174,7 +179,8 @@ export const TeamInputPage: React.FC = () => {
     setPeriodDate(getInitialDate());
     setStatus('Proses');
     setDescription('');
-    setFile(undefined);
+    setFiles([]);
+    setExistingAttachments([]);
   };
 
   const handleStartEdit = (item: TeamUploadRecord) => {
@@ -188,8 +194,32 @@ export const TeamInputPage: React.FC = () => {
     setPeriodDate(parseDisplayDateToIso(item.period_date));
     setStatus(item.status);
     setDescription(item.description ?? '');
-    setFile(undefined);
+    setFiles([]);
+    const existing =
+      item.attachments && item.attachments.length > 0
+        ? item.attachments
+        : item.file_path && item.file_url
+          ? [{ path: item.file_path, url: item.file_url }]
+          : [];
+    setExistingAttachments(existing);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAddFiles = (selectedList: FileList | null) => {
+    if (!selectedList || selectedList.length === 0) return;
+    const incoming = Array.from(selectedList);
+    setFiles((prev) => [...prev, ...incoming]);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  const handleRemoveNewFile = (idx: number) => {
+    setFiles((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleRemoveExistingAttachment = (path: string) => {
+    setExistingAttachments((prev) => prev.filter((att) => att.path !== path));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -217,7 +247,8 @@ export const TeamInputPage: React.FC = () => {
         periodDate: formatDateIndonesian(periodDate),
         status,
         description: description.trim() || undefined,
-        file,
+        files,
+        existingFilePaths: existingAttachments.map((att) => att.path),
       };
 
       if (editingId) {
@@ -488,26 +519,104 @@ export const TeamInputPage: React.FC = () => {
               </div>
 
               <div>
-                <label
-                  htmlFor="task-file"
-                  className="mb-1.5 block text-xs font-semibold text-slate-700"
+                <div className="mb-1.5 flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="task-file"
+                    className="block text-xs font-semibold text-slate-700"
+                  >
+                    Lampiran Foto / Video / File (Opsional)
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    title="Tambah foto, video, atau file"
+                    className="inline-flex items-center gap-1 rounded-lg bg-brand-blue-50 px-2.5 py-1 text-[11px] font-bold text-brand-blue transition-colors hover:bg-brand-blue hover:text-brand-gold"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Tambah</span>
+                  </button>
+                </div>
+
+                {/* Daftar lampiran lama (saat edit) + file baru yang dipilih */}
+                {(existingAttachments.length > 0 || files.length > 0) && (
+                  <div className="mb-2 space-y-1.5">
+                    {existingAttachments.map((att) => {
+                      const cleanName =
+                        att.path.split('/').pop()?.replace(/^\d+-\d+-|^\d+-/, '') ??
+                        att.path;
+                      return (
+                        <div
+                          key={att.path}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-700"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <Paperclip className="h-3.5 w-3.5 shrink-0 text-brand-blue" />
+                            <span className="truncate">{cleanName}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveExistingAttachment(att.path)}
+                            aria-label="Hapus lampiran"
+                            className="rounded p-0.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      );
+                    })}
+
+                    {files.map((itemFile, idx) => {
+                      const isVid = itemFile.type.startsWith('video/');
+                      const isImg = itemFile.type.startsWith('image/');
+                      return (
+                        <div
+                          key={`${itemFile.name}-${idx}`}
+                          className="flex items-center justify-between gap-2 rounded-xl border border-brand-blue/25 bg-brand-blue-50/50 px-3 py-1.5 text-xs text-brand-blue"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            {isVid ? (
+                              <Film className="h-3.5 w-3.5 shrink-0" />
+                            ) : isImg ? (
+                              <ImageIcon className="h-3.5 w-3.5 shrink-0" />
+                            ) : (
+                              <Paperclip className="h-3.5 w-3.5 shrink-0" />
+                            )}
+                            <span className="truncate">{itemFile.name}</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveNewFile(idx)}
+                            aria-label="Hapus file"
+                            className="rounded p-0.5 text-brand-blue/70 hover:bg-rose-50 hover:text-rose-600"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-brand-blue/30 bg-brand-blue-50/40 px-3.5 py-2.5 text-xs font-medium text-brand-blue transition-colors hover:border-brand-blue hover:bg-brand-blue-50"
                 >
-                  Lampiran File (Opsional)
-                </label>
-                <label
-                  htmlFor="task-file"
-                  className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-brand-blue/30 bg-brand-blue-50/40 px-3.5 py-2.5 text-xs text-slate-600 transition-colors hover:border-brand-blue hover:bg-brand-blue-50"
-                >
-                  <Paperclip className="h-4 w-4 shrink-0 text-brand-blue" />
-                  <span className="truncate">
-                    {file ? file.name : 'Pilih file (opsional)'}
+                  <Plus className="h-4 w-4 shrink-0" />
+                  <span>
+                    {files.length > 0 || existingAttachments.length > 0
+                      ? 'Tambah foto / video / file lagi'
+                      : 'Pilih foto, video, atau file (opsional)'}
                   </span>
-                </label>
+                </button>
                 <input
+                  ref={fileInputRef}
                   id="task-file"
                   type="file"
+                  multiple
+                  accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx"
                   className="hidden"
-                  onChange={(e) => setFile(e.target.files?.[0])}
+                  onChange={(e) => handleAddFiles(e.target.files)}
                 />
               </div>
 
@@ -649,17 +758,35 @@ export const TeamInputPage: React.FC = () => {
                           {item.description}
                         </p>
                       )}
-                      {item.file_url && (
-                        <a
-                          href={item.file_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-blue hover:underline"
-                        >
-                          <Paperclip className="h-3.5 w-3.5" />
-                          <span>Lihat Lampiran</span>
-                        </a>
-                      )}
+                      {(() => {
+                        const attList =
+                          item.attachments && item.attachments.length > 0
+                            ? item.attachments
+                            : item.file_url
+                              ? [{ path: item.file_path ?? item.file_url, url: item.file_url }]
+                              : [];
+                        if (attList.length === 0) return null;
+                        return (
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {attList.map((att, idx) => (
+                              <a
+                                key={att.path}
+                                href={att.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-lg border border-brand-blue/20 bg-brand-blue-50/60 px-2.5 py-1 text-[11px] font-semibold text-brand-blue hover:bg-brand-blue-50"
+                              >
+                                <Paperclip className="h-3 w-3" />
+                                <span>
+                                  {attList.length > 1
+                                    ? `Lampiran ${idx + 1}`
+                                    : 'Lihat Lampiran'}
+                                </span>
+                              </a>
+                            ))}
+                          </div>
+                        );
+                      })()}
                     </div>
                   );
                 })}

@@ -92,11 +92,15 @@ create table if not exists public.team_uploads (
   category text,
   period_date text,
   file_path text,
+  file_paths text[] not null default '{}',
   file_url text,
   status text not null default 'Proses' check (status in ('Selesai', 'Proses', 'Tertunda', 'Dibatalkan')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.team_uploads
+  add column if not exists file_paths text[] not null default '{}';
 
 create index if not exists idx_team_uploads_team_id on public.team_uploads(team_id);
 create index if not exists idx_team_uploads_uploaded_by on public.team_uploads(uploaded_by);
