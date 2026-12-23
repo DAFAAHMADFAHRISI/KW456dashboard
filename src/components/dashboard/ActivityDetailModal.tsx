@@ -238,9 +238,6 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
                     {attachments.map((att, idx) => {
                       const isImg = isImageAttachment(att.path, att.url);
                       const isVid = isVideoAttachment(att.path, att.url);
-                      const fileName =
-                        att.path.split('/').pop()?.replace(/^\d+-\d+-|^\d+-/, '') ??
-                        `Lampiran ${idx + 1}`;
 
                       if (isImg) {
                         return (
@@ -250,13 +247,10 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
                           >
                             <img
                               src={att.url}
-                              alt={fileName}
+                              alt={`Lampiran ${idx + 1}`}
                               className="h-52 w-full rounded-lg object-contain bg-white"
                             />
-                            <div className="mt-2 flex items-center justify-between gap-2 px-1">
-                              <span className="truncate text-[11px] font-medium text-slate-600">
-                                {fileName}
-                              </span>
+                            <div className="mt-2 flex justify-end px-1">
                               <a
                                 href={att.url}
                                 target="_blank"
@@ -284,9 +278,9 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
                               className="max-h-72 w-full rounded-lg bg-black"
                             />
                             <div className="mt-2 flex items-center justify-between gap-2 px-1">
-                              <span className="inline-flex items-center gap-1 truncate text-[11px] font-medium text-slate-600">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-600">
                                 <Film className="h-3.5 w-3.5 shrink-0 text-brand-blue" />
-                                <span className="truncate">{fileName}</span>
+                                <span>Video {idx + 1}</span>
                               </span>
                               <a
                                 href={att.url}
@@ -312,7 +306,7 @@ export const ActivityDetailModal: React.FC<ActivityDetailModalProps> = ({
                         >
                           <span className="inline-flex min-w-0 items-center gap-2">
                             <Paperclip className="h-4 w-4 shrink-0" />
-                            <span className="truncate">{fileName}</span>
+                            <span>Lampiran {idx + 1}</span>
                           </span>
                           <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                         </a>
