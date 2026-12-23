@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
   ActivityStatus,
+  AttachmentItem,
   SupabaseProfile,
   TeamProgressItem,
   TeamUploadRecord,
@@ -92,6 +93,42 @@ export async function fetchTeams(): Promise<TeamProgressItem[]> {
   }));
 }
 
+function collectRecordPaths(record: TeamUploadRecord): string[] {
+  const list = Array.isArray(record.file_paths) ? [...record.file_paths] : [];
+  if (record.file_path && !list.includes(record.file_path)) {
+    list.unshift(record.file_path);
+  }
+  return list.filter(Boolean);
+}
+
+async function uploadFilesToStorage(
+  client: SupabaseClient,
+  teamId: string,
+  files: File[]
+): Promise<{ path: string; url: string | null }[]> {
+  const uploaded: { path: string; url: string | null }[] = [];
+  const baseTs = Date.now();
+
+  for (let i = 0; i < files.length; i += 1) {
+    const file = files[i];
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+    const filePath = `${teamId}/${baseTs}-${i}-${safeName}`;
+    const { error: uploadError } = await client.storage
+      .from('team-files')
+      .upload(filePath, file, { upsert: false });
+
+    if (uploadError) throw uploadError;
+
+    const { data: signed } = await client.storage
+      .from('team-files')
+      .createSignedUrl(filePath, 60 * 60);
+
+    uploaded.push({ path: filePath, url: signed?.signedUrl ?? null });
+  }
+
+  return uploaded;
+}
+
 /**
  * Mengambil daftar upload tim.
  * RLS otomatis memfilter:
@@ -108,30 +145,41 @@ export async function fetchTeamUploads(): Promise<TeamUploadRecord[]> {
   if (error) throw error;
 
   const records = (data ?? []) as TeamUploadRecord[];
-  const paths = records
-    .map((r) => r.file_path)
-    .filter((p): p is string => Boolean(p));
+  const allPaths = Array.from(
+    new Set(records.flatMap((record) => collectRecordPaths(record)))
+  );
 
-  if (paths.length === 0) return records;
+  if (allPaths.length === 0) return records;
 
   const { data: signedList } = await client.storage
     .from('team-files')
-    .createSignedUrls(paths, 60 * 60);
-
-  if (!signedList) return records;
+    .createSignedUrls(allPaths, 60 * 60);
 
   const signedMap = new Map<string, string>();
-  for (const entry of signedList) {
-    if (entry.path && entry.signedUrl) {
-      signedMap.set(entry.path, entry.signedUrl);
+  if (signedList) {
+    for (const entry of signedList) {
+      if (entry.path && entry.signedUrl) {
+        signedMap.set(entry.path, entry.signedUrl);
+      }
     }
   }
 
-  return records.map((r) =>
-    r.file_path && signedMap.has(r.file_path)
-      ? { ...r, file_url: signedMap.get(r.file_path) ?? r.file_url }
-      : r
-  );
+  return records.map((record) => {
+    const paths = collectRecordPaths(record);
+    const attachments: AttachmentItem[] = paths
+      .map((path) => ({
+        path,
+        url: signedMap.get(path) ?? (path === record.file_path ? record.file_url ?? '' : ''),
+      }))
+      .filter((att) => Boolean(att.url));
+
+    return {
+      ...record,
+      file_paths: paths,
+      file_url: attachments[0]?.url ?? record.file_url,
+      attachments,
+    };
+  });
 }
 
 export interface CreateTeamUploadInput {
@@ -141,7 +189,8 @@ export interface CreateTeamUploadInput {
   category?: string;
   periodDate?: string;
   status?: ActivityStatus;
-  file?: File;
+  files?: File[];
+  existingFilePaths?: string[];
 }
 
 export async function createTeamUpload(
@@ -155,23 +204,14 @@ export async function createTeamUpload(
   if (authError) throw authError;
   if (!user) throw new Error('User belum login.');
 
-  let filePath: string | null = null;
-  let fileUrl: string | null = null;
+  const uploaded =
+    input.files && input.files.length > 0
+      ? await uploadFilesToStorage(client, input.teamId, input.files)
+      : [];
 
-  if (input.file) {
-    const safeName = input.file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    filePath = `${input.teamId}/${Date.now()}-${safeName}`;
-    const { error: uploadError } = await client.storage
-      .from('team-files')
-      .upload(filePath, input.file, { upsert: false });
-
-    if (uploadError) throw uploadError;
-
-    const { data: signed } = await client.storage
-      .from('team-files')
-      .createSignedUrl(filePath, 60 * 60);
-    fileUrl = signed?.signedUrl ?? null;
-  }
+  const filePaths = uploaded.map((u) => u.path);
+  const filePath = filePaths[0] ?? null;
+  const fileUrl = uploaded[0]?.url ?? null;
 
   const { data, error } = await client
     .from('team_uploads')
@@ -183,6 +223,7 @@ export async function createTeamUpload(
       category: input.category ?? null,
       period_date: input.periodDate ?? null,
       file_path: filePath,
+      file_paths: filePaths,
       file_url: fileUrl,
       status: input.status ?? 'Proses',
     })
@@ -199,6 +240,14 @@ export async function updateTeamUpload(
 ): Promise<TeamUploadRecord> {
   const client = requireClient();
 
+  const uploaded =
+    input.files && input.files.length > 0
+      ? await uploadFilesToStorage(client, input.teamId, input.files)
+      : [];
+
+  const retainedPaths = input.existingFilePaths ?? [];
+  const combinedPaths = [...retainedPaths, ...uploaded.map((u) => u.path)];
+
   const updatePayload: Record<string, unknown> = {
     team_id: input.teamId,
     title: input.title,
@@ -206,23 +255,14 @@ export async function updateTeamUpload(
     category: input.category ?? null,
     period_date: input.periodDate ?? null,
     status: input.status ?? 'Proses',
+    file_paths: combinedPaths,
+    file_path: combinedPaths[0] ?? null,
   };
 
-  if (input.file) {
-    const safeName = input.file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-    const filePath = `${input.teamId}/${Date.now()}-${safeName}`;
-    const { error: uploadError } = await client.storage
-      .from('team-files')
-      .upload(filePath, input.file, { upsert: false });
-
-    if (uploadError) throw uploadError;
-
-    const { data: signed } = await client.storage
-      .from('team-files')
-      .createSignedUrl(filePath, 60 * 60);
-
-    updatePayload.file_path = filePath;
-    updatePayload.file_url = signed?.signedUrl ?? null;
+  if (combinedPaths.length === 0) {
+    updatePayload.file_url = null;
+  } else if (uploaded.length > 0 && retainedPaths.length === 0) {
+    updatePayload.file_url = uploaded[0].url;
   }
 
   const { data, error } = await client

@@ -65,6 +65,11 @@ export interface AnalyticsDataset {
   distribution: CategoryDistributionPoint[];
 }
 
+export interface AttachmentItem {
+  path: string;
+  url: string;
+}
+
 export interface ActivityRecord {
   id: string;
   no: number;
@@ -84,6 +89,7 @@ export interface ActivityRecord {
   notes?: string;
   fileUrl?: string;
   filePath?: string;
+  attachments?: AttachmentItem[];
 }
 
 export interface UpdateItem {
@@ -143,7 +149,9 @@ export interface TeamUploadRecord {
   category: string | null;
   period_date: string | null;
   file_path: string | null;
+  file_paths?: string[];
   file_url: string | null;
+  attachments?: AttachmentItem[];
   status: ActivityStatus;
   created_at: string;
   updated_at: string;
