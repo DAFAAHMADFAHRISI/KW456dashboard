@@ -79,7 +79,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="flex items-center gap-3 overflow-hidden">
             <img
               src="/logo-atr-bpn.jpg"
-              alt="Logo KW 456"
+              alt="Logo Monitoring Kinerja"
               className="h-9 w-9 shrink-0 rounded-full object-cover shadow-md ring-2 ring-brand-gold/80"
             />
             {!isCollapsed && (
@@ -90,8 +90,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 transition={{ duration: 0.18 }}
                 className="min-w-0"
               >
-                <div className="font-display text-base font-bold tracking-tight text-white">
-                  KW 456
+                <div className="font-display text-sm font-bold tracking-tight text-white leading-tight">
+                  Monitoring Kinerja
                 </div>
                 <div className="text-[11px] font-semibold text-brand-gold">
                   Enterprise Suite

@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 aria-label="Breadcrumb"
                 className="hidden items-center gap-1.5 text-xs text-slate-500 sm:flex"
               >
-                <span className="font-semibold text-brand-blue">KW 456</span>
+                <span className="font-semibold text-brand-blue">Monitoring Kinerja</span>
                 <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
                 <span>Workspace</span>
                 <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
@@ -100,7 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       Catatan Aplikasi &amp; Menu Utama
                     </h2>
                     <p className="text-xs text-slate-500">
-                      Daftar aplikasi yang dibuat beserta fungsi setiap layout pada KW 456 Dashboard
+                      Daftar aplikasi yang dibuat beserta fungsi setiap layout pada Monitoring Kinerja Dashboard
                     </p>
                   </div>
                 </div>

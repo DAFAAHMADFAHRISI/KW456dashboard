@@ -54,7 +54,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({
           </h2>
 
           <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
-            Ringkasan operasional <strong className="font-semibold text-white">KW 456</strong>{' '}
+            Ringkasan operasional <strong className="font-semibold text-white">Monitoring Kinerja</strong>{' '}
             menunjukkan peningkatan aktivitas sebesar{' '}
             <span className="font-semibold text-brand-gold">+14,2%</span> dibandingkan
             bulan lalu, dengan 38 proyek berjalan dan tingkat penyelesaian SLA di angka
