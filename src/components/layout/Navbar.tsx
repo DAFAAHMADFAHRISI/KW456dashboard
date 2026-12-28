@@ -35,8 +35,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Menu className="h-5 w-5" />
             </button>
 
-            <div className="min-w-0">
-              <h1 className="truncate font-display text-base font-bold tracking-tight text-brand-blue sm:text-xl">
+            <div>
+              <nav
+                aria-label="Breadcrumb"
+                className="hidden items-center gap-1.5 text-xs text-slate-500 sm:flex"
+              >
+                <span className="font-semibold text-brand-blue">Monitoring Kinerja</span>
+                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <span>Workspace</span>
+                <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                <span className="font-semibold text-brand-blue">
+                  {activeNavLabel}
+                </span>
+              </nav>
+              <h1 className="font-display text-lg font-bold tracking-tight text-brand-blue sm:text-xl">
                 {activeNavLabel}
               </h1>
             </div>
@@ -86,8 +98,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <h2 className="font-display text-sm font-bold text-slate-900 sm:text-base">
                       Catatan Aplikasi &amp; Menu Utama
                     </h2>
-                    <p className="text-[11px] text-slate-500 sm:text-xs">
-                      Daftar aplikasi yang dibuat beserta fungsi setiap layout pada dashboard
+                    <p className="text-xs text-slate-500">
+                      Daftar aplikasi yang dibuat beserta fungsi setiap layout pada Monitoring Kinerja Dashboard
                     </p>
                   </div>
                 </div>

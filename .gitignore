@@ -14,6 +14,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+vidio/
 
 # Editor directories and files
 .vscode/*

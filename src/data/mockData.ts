@@ -34,7 +34,7 @@ export const SIDEBAR_NAV_ITEMS: NavItem[] = [
     label: 'Dashboard',
     href: '/',
     description:
-      'Pusat pemantauan utama KW 456 yang menampilkan ringkasan statistik peserta magang, progres tiap tim, grafik capaian proyek, dan daftar aktivitas terbaru.',
+      'Pusat pemantauan utama Monitoring Kinerja yang menampilkan ringkasan statistik peserta magang, progres tiap tim, grafik capaian proyek, dan daftar aktivitas terbaru.',
   },
   {
     id: 'digitasi-otomatis',
@@ -249,7 +249,7 @@ export const RECENT_ACTIVITIES: ActivityRecord[] = [];
 export const RECENT_UPDATES: UpdateItem[] = [
   {
     id: 'upd-1',
-    title: 'Rilis KW 456 Core v2.4.1',
+    title: 'Rilis Monitoring Kinerja Core v2.4.1',
     description: 'Peningkatan performa pemrosesan laporan hingga 35% lebih cepat.',
     time: 'Hari ini, 08:30',
     tag: 'Sistem',

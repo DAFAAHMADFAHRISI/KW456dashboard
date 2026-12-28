@@ -87,7 +87,7 @@ export const LoginPage: React.FC = () => {
             </div>
             <div className="min-w-0">
               <span className="inline-block rounded-full bg-brand-gold/20 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-brand-gold uppercase">
-                KW 456 • ATR/BPN Sampang
+                Monitoring Kinerja • ATR/BPN Sampang
               </span>
               <h1 className="font-display mt-1 text-base font-bold text-white sm:text-lg">
                 Login Input Data Tim
