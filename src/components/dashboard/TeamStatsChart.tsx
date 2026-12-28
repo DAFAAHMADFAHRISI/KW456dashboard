@@ -82,7 +82,7 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
           </div>
         </div>
 
-        <div className="h-60 w-full sm:h-72">
+        <div className="animate-bar-wave h-60 w-full sm:h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={barData}
@@ -151,7 +151,8 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
         </div>
 
         <div className="relative my-2 h-56 w-full sm:h-60">
-          <ResponsiveContainer width="100%" height="100%">
+          <div className="animate-spin-slow h-full w-full">
+            <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={pieData}
@@ -215,6 +216,7 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
               />
             </PieChart>
           </ResponsiveContainer>
+          </div>
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-[11px] font-medium text-slate-400">Total Upload</span>
             <span className="font-display text-xl font-bold text-slate-900">
