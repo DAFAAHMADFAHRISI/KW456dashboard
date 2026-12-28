@@ -31,7 +31,7 @@ export const TasksModal: React.FC<TasksModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-40 flex items-center justify-center p-2.5 sm:p-4">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -47,22 +47,22 @@ export const TasksModal: React.FC<TasksModalProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby="tasks-modal-title"
-            className="relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-brand-blue/20 bg-white shadow-2xl"
+            className="relative z-10 flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-brand-blue/20 bg-white shadow-2xl sm:max-h-[90vh]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-slate-100 bg-brand-blue px-6 py-4 text-white">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-gold text-brand-blue">
-                  <Briefcase className="h-5 w-5" />
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 bg-brand-blue px-4 py-3.5 text-white sm:gap-4 sm:px-6 sm:py-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-gold text-brand-blue sm:h-10 sm:w-10">
+                  <Briefcase className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4
                     id="tasks-modal-title"
-                    className="font-display text-base font-bold text-white"
+                    className="truncate font-display text-sm font-bold text-white sm:text-base"
                   >
                     Daftar Semua Tugas Berjalan ({activities.length})
                   </h4>
-                  <p className="text-xs text-white/80">
+                  <p className="truncate text-[11px] text-white/80 sm:text-xs">
                     Seluruh catatan tugas &amp; aktivitas tim dengan filter tim, status, dan pencarian
                   </p>
                 </div>
@@ -70,7 +70,7 @@ export const TasksModal: React.FC<TasksModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                className="shrink-0 rounded-lg p-1.5 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
                 aria-label="Tutup daftar tugas"
               >
                 <X className="h-4 w-4" />
@@ -78,7 +78,7 @@ export const TasksModal: React.FC<TasksModalProps> = ({
             </div>
 
             {/* Body: RecentActivities table + filters */}
-            <div className="overflow-y-auto bg-slate-50/50 p-4 sm:p-5">
+            <div className="overflow-y-auto bg-slate-50/50 p-3 sm:p-5">
               <RecentActivities
                 activities={activities}
                 teams={teams}
@@ -87,14 +87,15 @@ export const TasksModal: React.FC<TasksModalProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/80 px-6 py-3">
+            <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/80 px-4 py-3 sm:px-6">
               <p className="text-[11px] text-slate-500">
-                Tekan Esc atau klik di luar jendela untuk menutup
+                <span className="hidden sm:inline">Tekan Esc atau klik di luar jendela untuk menutup</span>
+                <span className="sm:hidden">Ketuk di luar jendela untuk menutup</span>
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-blue-light"
+                className="shrink-0 rounded-xl bg-brand-blue px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-blue-light"
               >
                 Tutup
               </button>

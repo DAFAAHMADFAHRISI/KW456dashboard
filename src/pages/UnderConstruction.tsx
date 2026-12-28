@@ -20,14 +20,14 @@ export const UnderConstruction: React.FC = () => {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-        className="flex min-h-[calc(100vh-11rem)] items-center justify-center"
+        className="flex min-h-[calc(100dvh-10rem)] items-center justify-center"
       >
-        <div className="w-full max-w-lg rounded-2xl border border-slate-200/80 bg-white p-8 text-center shadow-xs sm:p-10">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-gold-50 text-brand-gold-text ring-1 ring-brand-gold/50">
-            <Construction className="h-8 w-8" />
+        <div className="w-full max-w-lg rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-xs sm:p-10">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-gold-50 text-brand-gold-text ring-1 ring-brand-gold/50 sm:h-16 sm:w-16">
+            <Construction className="h-7 w-7 sm:h-8 sm:w-8" />
           </div>
 
-          <div className="mb-3 flex items-center justify-center gap-2">
+          <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
             <Badge variant="warning" dot>
               Dalam Pengerjaan
             </Badge>

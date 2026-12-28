@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, CheckCircle2, ChevronRight, UploadCloud, Users, X } from 'lucide-react';
 import { INTERNSHIP_PERIOD, TEAM_PROGRESS } from '../../data/mockData';
@@ -35,6 +35,15 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
 }) => {
   const [selectedTeam, setSelectedTeam] = useState<TeamProgressItem | null>(null);
 
+  useEffect(() => {
+    if (!selectedTeam) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedTeam(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedTeam]);
+
   const averageProgress =
     teams.length > 0
       ? Math.round(
@@ -48,10 +57,10 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6"
+        className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6"
       >
         {/* Header */}
-        <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="mb-4 flex flex-col justify-between gap-3 sm:mb-5 lg:flex-row lg:items-center">
           <div>
             <h3 className="font-display text-base font-bold text-slate-900">
               Progres Per Tim
@@ -61,16 +70,16 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-brand-gold-50 px-3 py-1.5 text-xs font-semibold text-brand-blue ring-1 ring-inset ring-brand-gold/40">
+          <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-brand-gold-50 px-2.5 py-1 text-[11px] font-semibold text-brand-blue ring-1 ring-inset ring-brand-gold/40 sm:px-3 sm:py-1.5 sm:text-xs">
               <Calendar className="h-3.5 w-3.5 text-brand-gold-dark" />
               {INTERNSHIP_PERIOD.shortLabel}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700 sm:px-3 sm:py-1.5 sm:text-xs">
               <Users className="h-3.5 w-3.5 text-slate-500" />
               {teams.length} Tim Aktif
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-brand-blue px-3 py-1.5 text-xs font-semibold text-brand-gold">
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-brand-blue px-2.5 py-1 text-[11px] font-semibold text-brand-gold sm:px-3 sm:py-1.5 sm:text-xs">
               <CheckCircle2 className="h-3.5 w-3.5 text-brand-gold" />
               Rata-rata {averageProgress}%
             </span>
@@ -78,7 +87,7 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
         </div>
 
         {/* Teams List */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           {teams.map((team, index) => (
             <motion.div
               key={team.id}
@@ -163,7 +172,7 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
       {/* Modal Daftar Anggota Tim */}
       <AnimatePresence>
         {selectedTeam && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -176,11 +185,13 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ duration: 0.18 }}
-              className="relative z-10 w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+              role="dialog"
+              aria-modal="true"
+              className="relative z-10 flex max-h-[88vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
-                <div>
-                  <div className="flex items-center gap-2">
+              <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-md bg-brand-blue px-2 py-0.5 text-xs font-bold text-brand-gold">
                       {selectedTeam.teamNumber}
                     </span>
@@ -201,14 +212,14 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
                 <button
                   type="button"
                   onClick={() => setSelectedTeam(null)}
-                  className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+                  className="shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
                   aria-label="Tutup daftar anggota"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="mt-4 space-y-2">
+              <div className="space-y-2 overflow-y-auto px-5 py-4 sm:px-6">
                 {selectedTeam.members.map((member) => (
                   <div
                     key={member}
@@ -217,14 +228,14 @@ export const TeamProgress: React.FC<TeamProgressProps> = ({
                     <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-blue-50 text-xs font-bold text-brand-blue">
                       {getInitials(member)}
                     </div>
-                    <p className="text-xs font-semibold text-slate-900">
+                    <p className="min-w-0 truncate text-xs font-semibold text-slate-900">
                       {member}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-5 flex justify-end">
+              <div className="flex justify-end border-t border-slate-100 bg-slate-50/60 px-5 py-3 sm:px-6">
                 <button
                   type="button"
                   onClick={() => setSelectedTeam(null)}

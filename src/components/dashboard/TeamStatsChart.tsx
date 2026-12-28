@@ -24,6 +24,14 @@ const TEAM_COLORS = [
   'rgb(0, 42, 84)',
 ];
 
+const TEAM_LABEL_COLORS = [
+  '#ffffff',
+  '#0f172a',
+  '#ffffff',
+  '#0f172a',
+  '#ffffff',
+];
+
 interface TeamStatsChartProps {
   teams?: TeamProgressItem[];
 }
@@ -41,8 +49,10 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
   const pieData = teams.map((team, idx) => ({
     name: `${team.teamNumber} (${team.name})`,
     shortName: team.teamNumber,
+    teamIndexLabel: team.teamNumber.replace(/\D/g, '') || String(idx + 1),
     value: team.uploadedCount,
     color: TEAM_COLORS[idx % TEAM_COLORS.length],
+    labelColor: TEAM_LABEL_COLORS[idx % TEAM_LABEL_COLORS.length],
   }));
 
   const totalUploaded = teams.reduce((sum, t) => sum + t.uploadedCount, 0);
@@ -52,12 +62,12 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-      className="grid grid-cols-1 gap-6 lg:grid-cols-3"
+      className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3"
     >
       {/* Bar Chart: Capaian Upload vs Target per Tim */}
-      <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6 lg:col-span-2">
-        <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <div>
+      <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6 lg:col-span-2">
+        <div className="mb-4 flex flex-col justify-between gap-2 sm:mb-5 sm:flex-row sm:items-center">
+          <div className="min-w-0">
             <h3 className="font-display text-base font-bold text-slate-900">
               Statistik Pengumpulan &amp; Target Tim
             </h3>
@@ -65,18 +75,18 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
               Perbandingan pengumpulan terhadap target tugas per 2 minggu ({INTERNSHIP_PERIOD.label})
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
             <span className="rounded-lg bg-brand-blue-50 px-2.5 py-1 text-xs font-semibold text-brand-blue">
               {teams.length} Tim Utama
             </span>
           </div>
         </div>
 
-        <div className="h-72 w-full">
+        <div className="h-60 w-full sm:h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={barData}
-              margin={{ top: 8, right: 12, left: -12, bottom: 0 }}
+              margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
               barGap={6}
             >
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
@@ -84,13 +94,13 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
                 dataKey="name"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#64748b', fontSize: 12 }}
+                tick={{ fill: '#64748b', fontSize: 11 }}
                 dy={8}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#64748b', fontSize: 12 }}
+                tick={{ fill: '#64748b', fontSize: 11 }}
               />
               <Tooltip
                 cursor={{ fill: '#f8fafc' }}
@@ -130,7 +140,7 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
       </div>
 
       {/* Donut Chart: Kontribusi Pengumpulan per Tim */}
-      <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
+      <div className="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-6">
         <div>
           <h3 className="font-display text-base font-bold text-slate-900">
             Distribusi Pengumpulan
@@ -140,7 +150,7 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
           </p>
         </div>
 
-        <div className="relative my-2 h-60 w-full">
+        <div className="relative my-2 h-56 w-full sm:h-60">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -149,17 +159,26 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
                 nameKey="name"
                 cx="50%"
                 cy="50%"
-                innerRadius={44}
-                outerRadius={66}
+                innerRadius={46}
+                outerRadius={76}
                 paddingAngle={4}
                 cornerRadius={6}
                 animationDuration={700}
-                labelLine={true}
-                label={({ cx, cy, midAngle, outerRadius, index, value }) => {
+                labelLine={false}
+                label={({
+                  cx,
+                  cy,
+                  midAngle,
+                  innerRadius,
+                  outerRadius,
+                  index,
+                  value,
+                }) => {
                   if (!value) return null;
-                  const shortName = pieData[index ?? 0]?.shortName ?? '';
+                  const item = pieData[index ?? 0];
+                  if (!item) return null;
                   const radian = Math.PI / 180;
-                  const radius = Number(outerRadius) + 16;
+                  const radius = (Number(innerRadius) + Number(outerRadius)) / 2;
                   const x =
                     Number(cx) + radius * Math.cos(-(midAngle ?? 0) * radian);
                   const y =
@@ -168,13 +187,14 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
                     <text
                       x={x}
                       y={y}
-                      fill="#0f172a"
-                      textAnchor={x > Number(cx) ? 'start' : 'end'}
+                      fill={item.labelColor}
+                      textAnchor="middle"
                       dominantBaseline="central"
-                      fontSize={11}
+                      fontSize={12}
                       fontWeight={700}
+                      pointerEvents="none"
                     >
-                      {`${shortName}: ${value}`}
+                      {item.teamIndexLabel}
                     </text>
                   );
                 }}
@@ -207,9 +227,9 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
           {pieData.map((item) => (
             <div
               key={item.shortName}
-              className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-1.5"
+              className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-1.5"
             >
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: item.color }}
@@ -218,7 +238,7 @@ export const TeamStatsChart: React.FC<TeamStatsChartProps> = ({
                   {item.name}
                 </span>
               </div>
-              <span className="text-xs font-bold text-slate-900">{item.value}</span>
+              <span className="shrink-0 text-xs font-bold text-slate-900">{item.value}</span>
             </div>
           ))}
         </div>
