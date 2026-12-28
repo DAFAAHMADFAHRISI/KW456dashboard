@@ -48,3 +48,43 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 60, 119, 0.45);
 }
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-spin-slow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes bar-wave {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.94);
+  }
+}
+
+.animate-bar-wave .recharts-bar-rectangle {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: bar-wave 3.2s ease-in-out infinite;
+}
+
+.animate-bar-wave .recharts-bar-rectangle:nth-child(even) {
+  animation-delay: 0.6s;
+}
+
+.animate-bar-wave:hover .recharts-bar-rectangle {
+  animation-play-state: paused;
+}
